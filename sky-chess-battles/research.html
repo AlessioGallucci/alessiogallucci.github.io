@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine research — Sky Chess Battles</title>
+<style>
+:root{--bg:#10121c;--panel:#1a1d2e;--ink:#e9ecf8;--mute:#8d95b0;--blue:#5aa2e6;--violet:#b46bff;--gold:#ffcd50;--line:#2c3150}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}code{background:#232846;padding:1px 6px;border-radius:5px;font-size:.9em}
+header{padding:44px 20px 26px;text-align:center;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold)}
+h1{margin:0;font-size:clamp(28px,5vw,46px)}header p{color:#cfd4ee;max-width:760px;margin:10px auto 0}
+nav{position:sticky;top:0;background:#10121cee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+nav a{text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}nav a:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 80px}section{padding-top:44px}h2{border-left:6px solid var(--gold);padding-left:12px;margin:0 0 14px}
+h3{margin:26px 0 8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.small{color:var(--mute);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--gold);background:#2a2f55}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#222744;position:sticky;top:0;white-space:nowrap}th[data-sort]{cursor:pointer;color:var(--gold)}tbody tr:hover{background:#22274a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.panel h4{margin:0 0 6px}
+svg{width:100%;height:auto}.bl{fill:#cfd4ee;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#cdd2ea}
+.md table{margin:12px 0;display:block;overflow-x:auto}.md img{max-width:100%;border-radius:10px}.md h2{border:0;padding:0;font-size:22px;margin-top:26px}.md pre{background:#0c0e17;padding:12px;border-radius:10px;overflow:auto}
+video{width:min(100%,420px);border:3px solid var(--gold);border-radius:14px;display:block}footer{text-align:center;color:var(--mute);padding:30px;font-size:13px}
+
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:10px;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav .brand{margin-right:12px;font-size:17px}nav a.on{background:var(--gold);color:#10121c;border-color:var(--gold)}
+main{padding-top:30px}.ph{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px;border-left:6px solid var(--gold);padding-left:12px}.lead{font-size:18px;color:#cfd4ee;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tv{font-size:30px;font-weight:800;color:var(--gold)}.tl{color:var(--mute);font-size:13px}.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}
+a.tour{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}a.tour:hover{border-color:var(--gold)}a.tour span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+h2{margin-top:30px}
+</style>
+</head><body>
+<nav><b class="brand">♞ Sky Chess Battles</b><a href="index.html">Overview</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html">Algorithms</a><a href="research.html" class=on>Engine research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a><a href="https://github.com/AlessioGallucci/sky-chess-battles">GitHub ↗</a></nav>
+<main><h1 class="ph">Engine research</h1><div class="md"><p><em>2026-12-08 · tools: <a href="../scripts/chess_match.py"><code>scripts/chess_match.py</code></a>, <a href="../scripts/match.py"><code>scripts/match.py</code></a>, <a href="../scripts/army_margin.py"><code>scripts/army_margin.py</code></a> · engine knobs: <a href="../src/sky_chess_battles/engine.py"><code>engine.py</code></a> / <a href="../src/sky_chess_battles/csrc/engine.c"><code>engine.c</code></a></em></p>
+<h2>Result</h2>
+<p>There are <strong>two different engines worth having</strong>, because chess and army battles reward different things:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>what wins</th>
+<th>measured on</th>
+<th>gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>engine2</code></strong> (army battles, <code>elo.ENGINE2_ENG</code>)</td>
+<td>root PVS, null-move, futility, log-LMR</td>
+<td>fair army suite, 304 games, no early stop</td>
+<td><strong>+55 ± 16 Elo</strong> at equal time</td>
+</tr>
+<tr>
+<td>chess preset (<code>elo.ENGINE2_CHESS_ENG</code>)</td>
+<td>the above <strong>plus mobility</strong> (N/B/R) and pawn structure</td>
+<td>8×8 chess engine-vs-engine</td>
+<td><strong>+70 ± 30 Elo</strong> at equal time (+118 at equal nodes)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mobility is the opposite in the two games:</strong> +124 in chess, but −90 (bishops) to −255 (all pieces) in army battles. Queen
+mobility was already known to be harmful (queens roam into pawn swarms). The pawn-structure terms help pawn armies keep material
+(+70 ± 31 at equal nodes) but cost ~40 % time per move in pawn-heavy positions, so at equal time they are a wash (+10 ± 17).</p>
+<table>
+<thead>
+<tr>
+<th>change, army battles (fair suite, equal nodes)</th>
+<th>Elo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mobility (any piece)</td>
+<td><strong>−89 … −255</strong></td>
+</tr>
+<tr>
+<td>late-move reductions</td>
+<td>+39 ± 17</td>
+</tr>
+<tr>
+<td>pawn structure (support/phalanx/passed)</td>
+<td>+70 ± 31, but +10 ± 17 at equal time</td>
+</tr>
+<tr>
+<td>futility / null-move / root PVS / history</td>
+<td>+28 / +17 / +6 / −2 (each ± 15, not significant alone)</td>
+</tr>
+<tr>
+<td><strong>search-only set (<code>engine2</code>)</strong></td>
+<td><strong>+55 ± 16 (304 games, equal time)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>What we learned (the useful part)</h2>
+<ol>
+<li><strong>A good yardstick matters more than anything.</strong> <code>win/loss</code> in lopsided army matchups cannot see engine strength, and
+   my first conclusions came from that. Two things fixed it: (a) <strong>fair armies</strong>: random equal-point matchups are mostly
+   <em>not</em> fair (13 bishops beat 40 pawns whoever plays); <code>scripts/match.py --find-suite</code> screens 60 candidates for balance
+   (equal engines win 25-75 %) and for sensitivity to a node handicap, and pins the best six in <code>results/data/army_suite.json</code>;
+   (b) <strong>no sudden death in strength tests</strong> (see 6). With both, the top matchup separates a 4× engine at z = +11
+   (the old ones managed ~+2); 8×8 chess (<code>chess_match.py</code>) remains the quickest check (4× nodes = +106 Elo in ~1 minute).</li>
+<li><strong>Statistics:</strong> colour-swapped <em>pairs</em> cancel the role advantage; a sequential test stops when the result is decisive.
+   Stopping early inflates the estimate (the search-only set read +83 with early stopping, +55 over a full 304 games) so
+   confirm winners with <code>--z 100</code>.</li>
+<li><strong>Chess results do not transfer to army battles.</strong> Test in the game you care about; the chess preset and army preset differ.</li>
+<li><strong>Equal nodes ≠ equal time.</strong> Always re-check with <code>--base-factor</code>. The passed-pawn term cost an extra full-board pass per
+   evaluation; folding it into the main loop made it ~free in mixed armies (exactly the same scores, verified).</li>
+<li><strong>Bug found on the way:</strong> the transposition table survived between moves, so engines with different knobs reused each
+   other's cached scores. TT keys are now salted with a knob signature.</li>
+<li><strong>Correction: sudden death must stay out of strength tests.</strong> Sudden death (used to finish stalled <em>videos</em>) hands the side
+   that is ahead to a simple pressing heuristic. In strength matches that scrambled results (a matchup looked like "more
+   search plays worse"; with sudden death off the same matchup simply showed that rooks+bishops beat pawns+queens whoever
+   plays). My early claim that "army games can't see engine strength" was partly this artefact. Videos still use it, but only
+   the stronger side presses, with safe captures, because making both sides grab any capture made bishops suicidal.</li>
+</ol>
+<h2>Why these changes (what strong engines do)</h2>
+<p>Standard handcrafted-engine recipe, per the <a href="https://www.chessprogramming.org/Evaluation">Chess Programming Wiki</a>: material +
+piece-square tables + mobility + pawn structure, tuned automatically (Texel / PeSTO-style, see
+<a href="https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function">PeSTO's evaluation</a>); search with null-move pruning, late-move
+reductions, history heuristic and aspiration windows (developer reports such as
+<a href="https://lichess.org/@/kevlu8/blog/the-gruelling-road-to-2800-elo/7xyxsA3T">this Lichess blog</a> give each ~10-160 Elo, self-reported).
+In our node-capped, shallow (depth ~3-4) setting the big wins were the cheap structural ones (mobility, a proper root window);
+pruning only matters once search is deeper.</p>
+<h2>Not done yet / next</h2>
+<ul>
+<li><strong>Texel-style tuning</strong> of the weights (logistic regression of eval against game results) instead of hand-picked values.</li>
+<li>PSTs per piece type (a tapered, tuned table is the known +200 Elo step for simple engines).</li>
+<li>Deeper search budgets: pruning ideas were measured at 10k nodes only.</li>
+<li>Re-run the full Elo tournament on the fair suite: <code>uv run python -m sky_chess_battles.elo --balanced</code> (saved separately in <code>results/data/elo_balanced.json</code>; long).</li>
+<li>Why mobility hurts in army fights (trades decide them; a few cp per square may bias the engine away from contact) - try much smaller weights.</li>
+<li>The NN-eval plumbing (see <code>nn.py</code>) can be A/B'd with the same harness.</li>
+</ul>
+<h2>Reproduce</h2>
+<pre><code class="language-bash">uv run python scripts/match.py base &quot;e2:rootpvs=1,null=1,fut=150,lmr=1&quot; --balanced --z 100 --target-se 14   # army battles, fair suite
+uv run python scripts/match.py base &quot;e2:...&quot; --balanced --base-factor 1.35                                      # equal time
+uv run python scripts/match.py base base --find-suite                                                           # rebuild the suite
+uv run python scripts/chess_match.py base &quot;v2:rootpvs=1,mob_n=4,mob_b=4,mob_r=2,null=1,fut=150,hist=1,lmr=1&quot; --nodes 10000
+</code></pre></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code> · <a href="https://github.com/AlessioGallucci/sky-chess-battles">source</a></footer>
+</body></html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas — Sky Chess Battles</title>
+<style>
+:root{--bg:#10121c;--panel:#1a1d2e;--ink:#e9ecf8;--mute:#8d95b0;--blue:#5aa2e6;--violet:#b46bff;--gold:#ffcd50;--line:#2c3150}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}code{background:#232846;padding:1px 6px;border-radius:5px;font-size:.9em}
+header{padding:44px 20px 26px;text-align:center;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold)}
+h1{margin:0;font-size:clamp(28px,5vw,46px)}header p{color:#cfd4ee;max-width:760px;margin:10px auto 0}
+nav{position:sticky;top:0;background:#10121cee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+nav a{text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}nav a:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 80px}section{padding-top:44px}h2{border-left:6px solid var(--gold);padding-left:12px;margin:0 0 14px}
+h3{margin:26px 0 8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.small{color:var(--mute);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--gold);background:#2a2f55}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#222744;position:sticky;top:0;white-space:nowrap}th[data-sort]{cursor:pointer;color:var(--gold)}tbody tr:hover{background:#22274a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.panel h4{margin:0 0 6px}
+svg{width:100%;height:auto}.bl{fill:#cfd4ee;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#cdd2ea}
+.md table{margin:12px 0;display:block;overflow-x:auto}.md img{max-width:100%;border-radius:10px}.md h2{border:0;padding:0;font-size:22px;margin-top:26px}.md pre{background:#0c0e17;padding:12px;border-radius:10px;overflow:auto}
+video{width:min(100%,420px);border:3px solid var(--gold);border-radius:14px;display:block}footer{text-align:center;color:var(--mute);padding:30px;font-size:13px}
+
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:10px;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav .brand{margin-right:12px;font-size:17px}nav a.on{background:var(--gold);color:#10121c;border-color:var(--gold)}
+main{padding-top:30px}.ph{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px;border-left:6px solid var(--gold);padding-left:12px}.lead{font-size:18px;color:#cfd4ee;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tv{font-size:30px;font-weight:800;color:var(--gold)}.tl{color:var(--mute);font-size:13px}.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}
+a.tour{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}a.tour:hover{border-color:var(--gold)}a.tour span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+h2{margin-top:30px}
+</style>
+</head><body>
+<nav><b class="brand">♞ Sky Chess Battles</b><a href="index.html">Overview</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html">Algorithms</a><a href="research.html">Engine research</a><a href="ideas.html" class=on>Ideas</a><a href="videos.html">Videos</a><a href="https://github.com/AlessioGallucci/sky-chess-battles">GitHub ↗</a></nav>
+<main><h1 class="ph">Ideas &amp; experiments</h1><div class="md"><p>Ideas provided by the project owner, newest first within each group. <em>Notes</em> are implementation thoughts, not decisions.</p>
+<h2>Open — for the future</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Neural-network engine</strong> for the bots</td>
+<td>Replace the hand-written <code>evaluate</code> with a small net trained from self-play. The simulator and tournament (<code>dd_elo.py</code>) already give the training games and the Elo yardstick, so the data pipeline exists; the new work is the net, the training loop and a faster move generator.</td>
+</tr>
+<tr>
+<td><strong>A brain per piece, trained with a genetic algorithm</strong> — each piece moves on its own to maximise <em>its own</em> survival</td>
+<td>Different logic from today's bots: the player no longer searches for one best move; each piece's small "brain" scores its own options and the army's move comes out of those proposals (needs a rule for which piece moves each turn). The simulator and the video renderer can be reused as-is; the new parts are the genome (brain weights), the evolution loop, and a survival-based fitness. Elo from the tournament still measures how good the result is.</td>
+</tr>
+<tr>
+<td><strong>…or maximise group survival (species survival)</strong></td>
+<td>Same machinery with a <em>shared</em> fitness for the whole army instead of per-piece fitness — closer to a swarm. Worth running both variants side by side: selfish pieces vs cooperative pieces is the interesting experiment.</td>
+</tr>
+<tr>
+<td><strong>Fairy-Stockfish on a 12 × 10 board</strong></td>
+<td>Technically works (verified: the <code>fairy-stockfish-linux</code> binary accepts a custom 12 × 10 variant). Parked because armies shrink to ~36 pawns vs 4 queens, which is "not fun enough". Could return as a "serious engine game" style.</td>
+</tr>
+<tr>
+<td><strong>Own repo for this project</strong></td>
+<td>✅ Done: lives in its own repo, <code>sky-chess-battles</code>.</td>
+</tr>
+<tr>
+<td><strong>Decide the rules/engine later</strong></td>
+<td>Rules (no kings, win by capturing everything, stall rule) and the bot approach are placeholders; the goal is captivating videos.</td>
+</tr>
+</tbody>
+</table>
+<h2>Scoring the open ideas</h2>
+<p>Three axes, each 1–5, my judgement (not measured). <strong>Wow</strong> = how much it improves the videos (high is good). <strong>Effort</strong> = work to build (high is bad). <strong>Risk</strong> = chance it does not work out (high is bad). <strong>Priority = 2 × Wow − Effort − Risk</strong> (higher is better).</p>
+<p><img alt="Open ideas: wow vs effort, colour = risk" src="assets/ideas.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th style="text-align: center;">Wow</th>
+<th style="text-align: center;">Effort</th>
+<th style="text-align: center;">Risk</th>
+<th style="text-align: center;">Priority</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ <strong>Species survival</strong> (shared fitness for the whole army)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td>One shared score, so no per-piece credit assignment; swarm-like behaviour is what makes videos captivating.</td>
+</tr>
+<tr>
+<td><strong>Per-piece brains</strong> (each maximises its own survival)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td>Same machinery, but credit assignment is hard and "selfish" armies may just collapse; best as the <em>comparison</em> run against species.</td>
+</tr>
+<tr>
+<td><strong>Fairy-Stockfish 12 × 10</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>Works technically, but armies shrink to ~36 pawns vs 4 queens.</td>
+</tr>
+<tr>
+<td><strong>Own repo</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>Pure housekeeping; no video impact.</td>
+</tr>
+<tr>
+<td><strong>Neural-network engine</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">−3</td>
+<td>Stronger play looks similar on screen; biggest build (net, training loop, fast move generator). Revisit if the genetic route stalls.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Species survival — first prototype (<code>ll_brains.py</code>, 2026-12-08):</strong> a brain per piece type (8 cheap move features, 40 floats), no search, evolved by a GA (crossover at species level) in ~20 s. Findings: (1) with a survival reward that pays for a draw, the species evolve <strong>cowardice</strong> (never engage, everyone survives) - fixed by paying only for wins; (2) on the real 100P-vs-10Q board the evolved brains still lose to engine-d2 (score 0.12) and the hand-set prior is not better (0.38) - instinct features alone are too weak to beat even a 2-ply search. Verdict: mechanics work, strength does not; worth it only for emergent swarm <em>looks</em>, not for strength. Next if pursued: richer features (threat maps, 2-ply tactics), co-evolution, selfish-vs-cooperative comparison.</p>
+<p><strong>Suggested order:</strong> species survival first, then per-piece brains as the head-to-head variant, then the rest on demand.</p>
+<h2>Done</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A bigger, <strong>rectangular board</strong> that fits a phone</td>
+<td>10 × 20 board, <code>FILES, RANKS</code> in <code>aa_sim.py</code></td>
+</tr>
+<tr>
+<td><strong>Different armies play each other, rendered to video</strong> (e.g. 100 pawns vs 10 queens)</td>
+<td><code>cc_video.py</code></td>
+</tr>
+<tr>
+<td><strong>Lichess default pieces</strong> (cburnett)</td>
+<td><code>pieces/</code>, <code>bb_sprites.js</code></td>
+</tr>
+<tr>
+<td>Smarter strategy / better <strong>optimisation function</strong></td>
+<td><code>evaluate</code> + weight search <code>ee_tune.py</code></td>
+</tr>
+<tr>
+<td><strong>Win by eating every enemy piece</strong>, not king capture</td>
+<td><code>aa_sim.py</code></td>
+</tr>
+<tr>
+<td><strong>Material bar</strong> (engine-bar style)</td>
+<td><code>cc_video.py</code></td>
+</tr>
+<tr>
+<td><strong>Ground the Elo</strong> against a real-Elo engine on a smaller board</td>
+<td><code>ff_ground.py</code></td>
+</tr>
+<tr>
+<td>Elo table with <strong>std</strong>, <strong>time per move</strong>, compact grouped headers, centred, <strong>summary + detail</strong> tables</td>
+<td><a href="elo.md"><code>elo.md</code></a>, <code>hh_report.py</code></td>
+</tr>
+<tr>
+<td><strong>Fading trail</strong> of recently visited squares; animation polish without a bigger file</td>
+<td><code>cc_video.py</code></td>
+</tr>
+<tr>
+<td><strong>Demo vs publish quality</strong> (cheap drafts now, sharp when publishing)</td>
+<td><code>--quality draft|final</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Future: starting-formation styles (owner idea, 2026-12-08)</h2>
+<p>A <code>--formation</code> option so armies do not always start as a plain block: e.g. <strong>phalanx</strong> (every pawn defended
+by a neighbour — rows staggered so each pawn is covered diagonally), <strong>wedge</strong>, <strong>checker</strong>. Defended
+formations make pawn armies far sturdier against queens, so this is also a balance lever for fairer
+"100 pawns vs 10 queens" style matchups. Needs: a <code>setup()</code> variant in <code>aa_sim.py</code>, and the intro/header
+unchanged (they read the start board). Not built yet.</p>
+<h2>Elo update (2026-12-08)</h2>
+<p><code>engine-d10</code> (depth 10, 1M nodes cap, ~0.4 s/move on 10x20) grounded vs Fairy-Stockfish at 20 ms/move:
+<strong>~1916</strong> (6/6 @1100, 6/6 @1500, 3/6 @1900) vs d8 ~1879. Small sample (6 games/level); gain over d8 is real but
+modest — the next jump needs a better eval (mobility, pawn structure, king safety in chess mode), not depth.</p>
+<h2>Engine eval A/B (2026-12-08, <code>oo_match.py</code>, depth 6, 32 games each vs base)</h2>
+<table>
+<thead>
+<tr>
+<th>knobs</th>
+<th>score</th>
+<th>Elo vs base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mobility (N/B/R/Q)</td>
+<td>0.50</td>
+<td>0 ± 63</td>
+</tr>
+<tr>
+<td>search (null move + history + LMR)</td>
+<td>0.44</td>
+<td>−44 ± 64</td>
+</tr>
+<tr>
+<td>passed pawn only</td>
+<td>0.53</td>
+<td>+22 ± 61</td>
+</tr>
+<tr>
+<td>phalanx only</td>
+<td>0.78</td>
+<td>+221 ± 78</td>
+</tr>
+<tr>
+<td>pawn support only</td>
+<td>0.81</td>
+<td>+255 ± 83</td>
+</tr>
+<tr>
+<td>support+phalanx+passed (<code>PAWNS_ENG</code>)</td>
+<td><strong>1.00 (32–0)</strong></td>
+<td><strong>+798</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Pawn structure (defended pawns, side-by-side phalanx) is the big lever in army games; mobility and search tweaks
+do nothing at these settings. In real 8x8 chess vs Fairy-Stockfish the pawn knobs are neutral (<code>engine-d10s</code>
+~1837 vs <code>engine-d10</code> ~1916, 6 games/level — inside noise), so <code>engine-d10s</code> is the army-video default.</p>
+<h2>Neural-network engine — first attempt (2026-12-08)</h2>
+<p><code>sky-nn</code> (<code>src/sky_chess_battles/nn.py</code>): NNUE-style net (10 piece planes × 200 cells → 32 clipped-ReLU → 1), trained in numpy on ~180k self-play positions per round, labelled with the search score blended with the game result, plugged into <code>engine.c</code> (<code>nn=</code> on <code>Params</code>). Three variants scored in the table at engine-d4's search budget (d4 / 20k nodes):</p>
+<table>
+<thead>
+<tr>
+<th>bot</th>
+<th>what</th>
+<th>army Elo</th>
+<th>ms/move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn-v1-d4</code></td>
+<td>net on top of raw material</td>
+<td>+901</td>
+<td>see table</td>
+</tr>
+<tr>
+<td><code>nn-v2-d4</code></td>
+<td>+ a round of self-play with v1</td>
+<td>+916</td>
+<td>14.5</td>
+</tr>
+<tr>
+<td><code>nn-v3-d4</code></td>
+<td>net as a correction to the hand eval</td>
+<td>+910</td>
+<td>19.8</td>
+</tr>
+<tr>
+<td><code>engine-d4</code> (hand eval)</td>
+<td>reference</td>
+<td>+1063</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> the nets are learnable (held-out loss 0.0082 → 0.0021) but ~150 Elo <em>weaker</em> than the hand-written eval at equal nodes, and slower per node. Likely causes: noisy labels (8% random plies, depth-4 search scores), a first-order features-only net with no mobility/attack information, and only 2 data rounds. Next steps if pursued: attack/mobility input planes, deeper labels (d6+), more rounds, incremental accumulator for speed. Not grounded on standard chess (net is 10×20-only). Bug found along the way: quiescence ignored the node cap (hung on dense armies) — fixed.</p>
+<h2>Evolution strategy for swarm policies (2026-12-09)</h2>
+<p><code>sky-swarm</code> (<code>src/sky_chess_battles/swarm.py</code>): no search, no spawning. Each species (P N B R Q) has a weight vector over 11 local features (capture, risk, escape, forward, cohesion, aggression, supported, bias, crowd, mass, centre = 55 numbers); the army plays the best-scoring move over all its pieces. Trained with an <strong>OpenAI-style evolution strategy</strong> (antithetic sampling, rank-shaped fitness, 8 pairs/generation) - evolution happens <em>between</em> games, pieces never reproduce. Fitness = result on the real 100P-vs-10Q board in both colours + a small species-survival bonus.</p>
+<table>
+<thead>
+<tr>
+<th>bot</th>
+<th>training</th>
+<th>army Elo (90% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>swarm-es2</code></td>
+<td>stage 2: +40 generations vs <code>engine-d4</code> + <code>smart-8/80</code></td>
+<td><strong>+1361</strong> (+1251…+1429)</td>
+</tr>
+<tr>
+<td><code>swarm-es</code></td>
+<td>stage 1: 40 generations vs a depth-2 engine and greedy</td>
+<td><strong>+1285</strong> (+1197…+1350)</td>
+</tr>
+<tr>
+<td><code>engine-d8</code> (reference)</td>
+<td>search</td>
+<td>+1260</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> by far the best value so far - a few minutes of training on 4 CPUs beats every search bot in the table, with no search at all. <strong>Caveat:</strong> it is trained on exactly the matchup the table measures (100P v 10Q), so this is specialisation, not general strength; it is not grounded on standard chess. Next: train on mixed armies, add co-evolution (swarm vs swarm), and compare the "per-piece selfish" variant.</p>
+<p><strong>Follow-up (2026-12-09): mixed armies, co-evolution, selfish ablation.</strong> <code>swarm-mix</code> = stage 2 continued 60 generations on random mixed armies with a hall of fame (<code>swarm-es2</code>, <code>engine-d4</code>, <code>smart-8/80</code> as sparring partners). <code>swarm-surv</code> = same, but fitness is army survival only (no win reward; the "selfish" ablation).</p>
+<table>
+<thead>
+<tr>
+<th>bot</th>
+<th>army Elo (90% CI)</th>
+<th>vs <code>engine-d4</code>, mixed armies</th>
+<th>vs <code>engine-d4</code>, 100P v 10Q</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>swarm-es2</code></td>
+<td>+1352 (+1238…+1408)</td>
+<td>0.48</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td><code>swarm-mix</code></td>
+<td>+1326 (+1229…+1382)</td>
+<td>0.56</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td><code>swarm-surv</code></td>
+<td>+1308 (+1201…+1362)</td>
+<td>0.52</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td><code>swarm-es</code></td>
+<td>+1288 (+1184…+1348)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>engine-d8</code></td>
+<td>+1275 (+1152…+1358)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>(Duels: 12 games per colour on mixed armies, 8 on 100P v 10Q; all swarm CIs overlap, so differences between them are not significant.) <strong>Read-out:</strong> the four swarm bots take the top four places, but mixed-army training and co-evolution did not measurably help or hurt; the survival-only variant learned to keep its army intact without winning outright (survival 0.997, result 0.50 in training), as predicted, and is no better. Table order among the swarm bots is within noise (the first numbers <code>swarm-es2 +1361 / swarm-es +1285</code> shifted a little when more bots joined the pool). Next: more games per matchup to separate them, a harder sparring pool (<code>engine-d8</code>), and richer features (attack counts, pawn chains).</p></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code> · <a href="https://github.com/AlessioGallucci/sky-chess-battles">source</a></footer>
+</body></html>
