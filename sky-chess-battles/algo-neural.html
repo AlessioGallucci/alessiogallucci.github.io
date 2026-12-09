@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural evaluation (NNUE-style) — Sky Chess Battles</title>
+<style>
+:root{--bg:#10121c;--panel:#1a1d2e;--ink:#e9ecf8;--mute:#8d95b0;--blue:#5aa2e6;--violet:#b46bff;--gold:#ffcd50;--line:#2c3150}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}code{background:#232846;padding:1px 6px;border-radius:5px;font-size:.9em}
+header{padding:44px 20px 26px;text-align:center;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold)}
+h1{margin:0;font-size:clamp(28px,5vw,46px)}header p{color:#cfd4ee;max-width:760px;margin:10px auto 0}
+nav{position:sticky;top:0;background:#10121cee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+nav a{text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}nav a:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 80px}section{padding-top:44px}h2{border-left:6px solid var(--gold);padding-left:12px;margin:0 0 14px}
+h3{margin:26px 0 8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.small{color:var(--mute);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--gold);background:#2a2f55}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#222744;position:sticky;top:0;white-space:nowrap}th[data-sort]{cursor:pointer;color:var(--gold)}tbody tr:hover{background:#22274a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.panel h4{margin:0 0 6px}
+svg{width:100%;height:auto}.bl{fill:#cfd4ee;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#cdd2ea}
+.md table{margin:12px 0;display:block;overflow-x:auto}.md img{max-width:100%;border-radius:10px}.md h2{border:0;padding:0;font-size:22px;margin-top:26px}.md pre{background:#0c0e17;padding:12px;border-radius:10px;overflow:auto}
+video{width:min(100%,420px);border:3px solid var(--gold);border-radius:14px;display:block}footer{text-align:center;color:var(--mute);padding:30px;font-size:13px}
+
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:10px;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav .brand{margin-right:12px;font-size:17px}nav a.on{background:var(--gold);color:#10121c;border-color:var(--gold)}
+main{padding-top:30px}.ph{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px;border-left:6px solid var(--gold);padding-left:12px}.lead{font-size:18px;color:#cfd4ee;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tv{font-size:30px;font-weight:800;color:var(--gold)}.tl{color:var(--mute);font-size:13px}.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}
+a.tour{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}a.tour:hover{border-color:var(--gold)}a.tour span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+h2{margin-top:30px}
+.dg{max-width:760px;margin:auto;display:block}.dt{fill:#e9ecf8;font-size:14px}.steps li{margin:8px 0}.steps{padding-left:22px}
+pre.code{background:#0c0e17;padding:14px;border-radius:10px;overflow:auto;font-size:13.5px;border:1px solid var(--line)}
+.split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.shots img{width:100%;border-radius:10px;border:2px solid var(--line)}.shots figure{margin:0}
+.pn{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+</style>
+</head><body>
+<nav><b class="brand">♞ Sky Chess Battles</b><a href="index.html">Overview</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Engine research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></nav>
+<main><p class="small"><a href="algorithms.html">Algorithms</a> / tutorial 6 of 8</p>
+<h1 class="ph">Neural evaluation (NNUE-style)</h1><p class="lead">The alpha-beta search stays; the hand-written evaluation is replaced (or corrected) by a tiny neural net that learned from the engine&#x27;s own games.</p>
+<div class="panel"><svg viewBox="0 0 760 260" class="dg"><rect x="10" y="30" width="190" height="170" rx="12" fill="#222744" stroke="#5aa2e6" stroke-width="2"/><text x="105" y="70" text-anchor="middle" class="dt">10 planes of the board</text><text x="105" y="95" text-anchor="middle" class="dt" fill="#8d95b0">(white/black x P N B R Q)</text><text x="105" y="130" text-anchor="middle" class="dt">10 x 20 squares</text><text x="105" y="155" text-anchor="middle" class="dt" fill="#8d95b0">= 2000 yes/no inputs</text><path d="M205 115 h40 m-8 -7 l8 7 l-8 7" stroke="#ffcd50" stroke-width="3" fill="none"/><rect x="250" y="40" width="200" height="150" rx="12" fill="#222744" stroke="#b46bff" stroke-width="2"/><text x="350" y="85" text-anchor="middle" class="dt">hidden layer</text><text x="350" y="110" text-anchor="middle" class="dt" fill="#8d95b0">32 clipped ReLUs</text><circle cx="280" cy="140" r="9" fill="#b46bff" opacity="0.35"/><circle cx="325" cy="140" r="9" fill="#b46bff" opacity="0.43"/><circle cx="370" cy="140" r="9" fill="#b46bff" opacity="0.51"/><circle cx="415" cy="140" r="9" fill="#b46bff" opacity="0.59"/><circle cx="280" cy="168" r="9" fill="#b46bff" opacity="0.6699999999999999"/><circle cx="325" cy="168" r="9" fill="#b46bff" opacity="0.75"/><circle cx="370" cy="168" r="9" fill="#b46bff" opacity="0.83"/><circle cx="415" cy="168" r="9" fill="#b46bff" opacity="0.91"/><path d="M455 115 h40 m-8 -7 l8 7 l-8 7" stroke="#ffcd50" stroke-width="3" fill="none"/><rect x="500" y="60" width="120" height="110" rx="12" fill="#222744" stroke="#4ee0a0" stroke-width="2"/><text x="560" y="105" text-anchor="middle" class="dt">1 number</text><text x="560" y="130" text-anchor="middle" class="dt" fill="#8d95b0">white advantage</text><text x="650" y="105" class="dt">+ raw</text><text x="650" y="130" class="dt">material</text></svg></div>
+<h2>How it works</h2><ol class="steps"><li><b>Input.</b> The board is turned into 10 yes/no planes over the 10x20 squares (white and black x pawn, knight, bishop, rook, queen). Only the occupied squares are &#x27;on&#x27;.</li><li><b>Hidden layer.</b> 32 units with clipped ReLU activations. Sparse input means the layer is cheap to update.</li><li><b>Output.</b> One number: white&#x27;s advantage in units of 100 centipawns. The engine adds raw material on top, so the net only has to learn what material does not say (advancement, structure, safety).</li><li><b>Training data.</b> Self-play at depth 4 produces positions labelled with a mix of the search score and the final result (30% weight on the result). A small share of random moves keeps the data diverse.</li><li><b>Versions.</b> nn-v1: net on top of raw material. nn-v2: plus a round of self-play with nn-v1. nn-v3: the net is a correction on top of the full hand evaluation.</li></ol>
+<h2>In code</h2><pre class="code">x = one_hot_planes(board)          # 2000 inputs
+h = clip(W1 @ x + b1, 0, 1)          # 32 hidden
+score = material(board) + 100 * (w2 @ h + b2)</pre>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_neural.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Search depth 4 with the learned net on top of the hand evaluation (nn-v3-d4). Early game looks like the other engines (95 vs 10 at move 56); by move 297 it is 62 pawns vs 10 queens: the queens survive intact and chip away at the pawn mass, a slower trade than the pawn-structure engine.</p></div></div>
+<h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>Can learn patterns nobody wrote down</li><li>Same speed class as the hand evaluation (14-16 ms/move at depth 4)</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Needs lots of self-play data; small nets plateau</li><li>In army games the net did not beat the hand evaluation yet (~900 vs ~1060 army Elo at depth 4)</li><li>Harder to inspect: why did it move there?</li></ul></div></div>
+<h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>nn-v1-d4</b></td><td>+877</td><td>n/a</td><td>12.2</td></tr><tr><td><b>nn-v2-d4</b></td><td>+891</td><td>n/a</td><td>14.5</td></tr><tr><td><b>nn-v3-d4</b></td><td>+885</td><td>n/a</td><td>19.8</td></tr></tbody></table></div>
+<div class="pn"><a href="algo-evaluation.html">&larr; Evaluation: pawn structure and mobility</a><a href="algo-brains.html">Species brains (genetic algorithm) &rarr;</a></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+</body></html>

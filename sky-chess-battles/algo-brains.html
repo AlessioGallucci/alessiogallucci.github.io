@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Species brains (genetic algorithm) — Sky Chess Battles</title>
+<style>
+:root{--bg:#10121c;--panel:#1a1d2e;--ink:#e9ecf8;--mute:#8d95b0;--blue:#5aa2e6;--violet:#b46bff;--gold:#ffcd50;--line:#2c3150}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}code{background:#232846;padding:1px 6px;border-radius:5px;font-size:.9em}
+header{padding:44px 20px 26px;text-align:center;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold)}
+h1{margin:0;font-size:clamp(28px,5vw,46px)}header p{color:#cfd4ee;max-width:760px;margin:10px auto 0}
+nav{position:sticky;top:0;background:#10121cee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+nav a{text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}nav a:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 80px}section{padding-top:44px}h2{border-left:6px solid var(--gold);padding-left:12px;margin:0 0 14px}
+h3{margin:26px 0 8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.small{color:var(--mute);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--gold);background:#2a2f55}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#222744;position:sticky;top:0;white-space:nowrap}th[data-sort]{cursor:pointer;color:var(--gold)}tbody tr:hover{background:#22274a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.panel h4{margin:0 0 6px}
+svg{width:100%;height:auto}.bl{fill:#cfd4ee;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#cdd2ea}
+.md table{margin:12px 0;display:block;overflow-x:auto}.md img{max-width:100%;border-radius:10px}.md h2{border:0;padding:0;font-size:22px;margin-top:26px}.md pre{background:#0c0e17;padding:12px;border-radius:10px;overflow:auto}
+video{width:min(100%,420px);border:3px solid var(--gold);border-radius:14px;display:block}footer{text-align:center;color:var(--mute);padding:30px;font-size:13px}
+
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:10px;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav .brand{margin-right:12px;font-size:17px}nav a.on{background:var(--gold);color:#10121c;border-color:var(--gold)}
+main{padding-top:30px}.ph{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px;border-left:6px solid var(--gold);padding-left:12px}.lead{font-size:18px;color:#cfd4ee;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tv{font-size:30px;font-weight:800;color:var(--gold)}.tl{color:var(--mute);font-size:13px}.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}
+a.tour{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}a.tour:hover{border-color:var(--gold)}a.tour span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+h2{margin-top:30px}
+.dg{max-width:760px;margin:auto;display:block}.dt{fill:#e9ecf8;font-size:14px}.steps li{margin:8px 0}.steps{padding-left:22px}
+pre.code{background:#0c0e17;padding:14px;border-radius:10px;overflow:auto;font-size:13.5px;border:1px solid var(--line)}
+.split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.shots img{width:100%;border-radius:10px;border:2px solid var(--line)}.shots figure{margin:0}
+.pn{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+</style>
+</head><body>
+<nav><b class="brand">♞ Sky Chess Battles</b><a href="index.html">Overview</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Engine research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></nav>
+<main><p class="small"><a href="algorithms.html">Algorithms</a> / tutorial 7 of 8</p>
+<h1 class="ph">Species brains (genetic algorithm)</h1><p class="lead">No search at all. Every piece type has its own tiny &#x27;instinct&#x27; of 8 weights, evolved by a genetic algorithm for the survival of that species.</p>
+<div class="panel"><svg viewBox="0 0 760 150" class="dg"><rect x="10" y="30" width="121" height="90" rx="10" fill="#222744" stroke="#ff7a7a" stroke-width="2"/><text x="70" y="57" text-anchor="middle" class="dt">Random brains</text><text x="70" y="75" text-anchor="middle" class="dt">(8 weights x 5</text><text x="70" y="93" text-anchor="middle" class="dt">species)</text><path d="M135 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="165" y="30" width="121" height="90" rx="10" fill="#222744" stroke="#ff7a7a" stroke-width="2"/><text x="225" y="66" text-anchor="middle" class="dt">Each plays</text><text x="225" y="84" text-anchor="middle" class="dt">games</text><path d="M290 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="320" y="30" width="121" height="90" rx="10" fill="#222744" stroke="#ff7a7a" stroke-width="2"/><text x="380" y="48" text-anchor="middle" class="dt">Fitness =</text><text x="380" y="66" text-anchor="middle" class="dt">species</text><text x="380" y="84" text-anchor="middle" class="dt">survival (+</text><text x="380" y="102" text-anchor="middle" class="dt">win bonus)</text><path d="M444 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="474" y="30" width="121" height="90" rx="10" fill="#222744" stroke="#ff7a7a" stroke-width="2"/><text x="535" y="57" text-anchor="middle" class="dt">Keep the best,</text><text x="535" y="75" text-anchor="middle" class="dt">mix species,</text><text x="535" y="93" text-anchor="middle" class="dt">mutate</text><path d="M599 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="629" y="30" width="121" height="90" rx="10" fill="#222744" stroke="#ff7a7a" stroke-width="2"/><text x="690" y="75" text-anchor="middle" class="dt">Repeat 20x</text></svg></div>
+<h2>How it works</h2><ol class="steps"><li><b>A brain per species.</b> Pawns, knights, bishops, rooks and queens each own a weight vector over 8 move features: capture, risk, escape, forward, cohesion, aggression, supported, bias.</li><li><b>Every piece proposes.</b> Each piece scores its own legal moves with its species&#x27; weights. The army plays the single best-scoring proposal.</li><li><b>Evolve.</b> 16 genomes of 40 numbers play games; fitness = how much of each species survives, plus a bonus for winning. The best are kept, species-level crossover mixes brains, mutation adds noise (decaying each generation).</li><li><b>A lesson learned.</b> When a draw earned reward the species evolved cowardice: never engage, everyone survives. Paying only for wins removed it.</li></ol>
+<h2>In code</h2><pre class="code">move = max((score(piece.species, m) for piece in army for m in piece.moves), key=itemgetter(0))</pre>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_brains.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>No search, only per-species instincts (brain-evolved). The pawns march forward as one block and a pawn promotes: at move 297 there is a white queen among 41 pawns facing 5 queens. Movement looks organic, swarm-like and aggressive rather than careful; losses are heavier on both sides (45 and 36 units on the progress bars).</p></div></div>
+<h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>Emergent, swarm-like movement that looks alive on video</li><li>Instant moves: no search</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Instinct alone is weak: loses to even a 2-ply search</li><li>Features are local, so no plans, no tactics</li></ul></div></div>
+<h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>brain-evolved</b></td><td>not rated yet</td><td>n/a</td><td>–</td></tr></tbody></table></div>
+<div class="pn"><a href="algo-neural.html">&larr; Neural evaluation (NNUE-style)</a><a href="algo-swarm.html">Swarm policy (evolution strategy) &rarr;</a></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+</body></html>

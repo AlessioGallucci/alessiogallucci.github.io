@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heuristic search (candidates + one reply) — Sky Chess Battles</title>
+<style>
+:root{--bg:#10121c;--panel:#1a1d2e;--ink:#e9ecf8;--mute:#8d95b0;--blue:#5aa2e6;--violet:#b46bff;--gold:#ffcd50;--line:#2c3150}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}code{background:#232846;padding:1px 6px;border-radius:5px;font-size:.9em}
+header{padding:44px 20px 26px;text-align:center;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold)}
+h1{margin:0;font-size:clamp(28px,5vw,46px)}header p{color:#cfd4ee;max-width:760px;margin:10px auto 0}
+nav{position:sticky;top:0;background:#10121cee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+nav a{text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}nav a:hover{border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 80px}section{padding-top:44px}h2{border-left:6px solid var(--gold);padding-left:12px;margin:0 0 14px}
+h3{margin:26px 0 8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.small{color:var(--mute);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{border-color:var(--gold);background:#2a2f55}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#222744;position:sticky;top:0;white-space:nowrap}th[data-sort]{cursor:pointer;color:var(--gold)}tbody tr:hover{background:#22274a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.panel h4{margin:0 0 6px}
+svg{width:100%;height:auto}.bl{fill:#cfd4ee;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#fff;stroke-opacity:.7;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#cdd2ea}
+.md table{margin:12px 0;display:block;overflow-x:auto}.md img{max-width:100%;border-radius:10px}.md h2{border:0;padding:0;font-size:22px;margin-top:26px}.md pre{background:#0c0e17;padding:12px;border-radius:10px;overflow:auto}
+video{width:min(100%,420px);border:3px solid var(--gold);border-radius:14px;display:block}footer{text-align:center;color:var(--mute);padding:30px;font-size:13px}
+
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;padding:10px;background:linear-gradient(135deg,#1c2250,#3b1d5e);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav .brand{margin-right:12px;font-size:17px}nav a.on{background:var(--gold);color:#10121c;border-color:var(--gold)}
+main{padding-top:30px}.ph{font-size:clamp(26px,4.5vw,40px);margin:0 0 12px;border-left:6px solid var(--gold);padding-left:12px}.lead{font-size:18px;color:#cfd4ee;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tv{font-size:30px;font-weight:800;color:var(--gold)}.tl{color:var(--mute);font-size:13px}.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}
+a.tour{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}a.tour:hover{border-color:var(--gold)}a.tour span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+h2{margin-top:30px}
+.dg{max-width:760px;margin:auto;display:block}.dt{fill:#e9ecf8;font-size:14px}.steps li{margin:8px 0}.steps{padding-left:22px}
+pre.code{background:#0c0e17;padding:14px;border-radius:10px;overflow:auto;font-size:13.5px;border:1px solid var(--line)}
+.split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.shots img{width:100%;border-radius:10px;border:2px solid var(--line)}.shots figure{margin:0}
+.pn{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+</style>
+</head><body>
+<nav><b class="brand">♞ Sky Chess Battles</b><a href="index.html">Overview</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Engine research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></nav>
+<main><p class="small"><a href="algorithms.html">Algorithms</a> / tutorial 3 of 8</p>
+<h1 class="ph">Heuristic search (candidates + one reply)</h1><p class="lead">A cheap &#x27;shortlist then look one reply ahead&#x27; search. The family that held the Elo crown among the hand-made bots.</p>
+<div class="panel"><svg viewBox="0 0 760 150" class="dg"><rect x="10" y="30" width="160" height="90" rx="10" fill="#222744" stroke="#5aa2e6" stroke-width="2"/><text x="90" y="66" text-anchor="middle" class="dt">Cheap score for</text><text x="90" y="84" text-anchor="middle" class="dt">every move</text><path d="M174 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="204" y="30" width="160" height="90" rx="10" fill="#222744" stroke="#5aa2e6" stroke-width="2"/><text x="283" y="66" text-anchor="middle" class="dt">Keep the top N</text><text x="283" y="84" text-anchor="middle" class="dt">candidates</text><path d="M367 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="397" y="30" width="160" height="90" rx="10" fill="#222744" stroke="#5aa2e6" stroke-width="2"/><text x="477" y="66" text-anchor="middle" class="dt">Look one reply</text><text x="477" y="84" text-anchor="middle" class="dt">ahead on each</text><path d="M560 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#ffcd50" stroke-width="3"/><rect x="590" y="30" width="160" height="90" rx="10" fill="#222744" stroke="#5aa2e6" stroke-width="2"/><text x="670" y="66" text-anchor="middle" class="dt">Play the best</text><text x="670" y="84" text-anchor="middle" class="dt">result</text></svg></div>
+<h2>How it works</h2><ol class="steps"><li><b>Pre-order cheaply.</b> Every move gets a quick score (capture gain, risk of landing on an attacked square, pawn advance). Sort best-first.</li><li><b>Keep N candidates.</b> Only the top N (4, 8, 16, 40 depending on the bot) are examined further; the rest are never looked at. More candidates = stronger but slower.</li><li><b>Look one reply ahead.</b> For each candidate, play it, let the opponent answer with their best capture, and score the position with the position score (material, pawn support, advancement, hanging pieces, enemy mass...).</li><li><b>Tactical widening (tactical-*).</b> In quiet positions only a few candidates are searched; when a capture or threat exists the shortlist grows (e.g. 8 -&gt; 80). Smarter spending of the same time.</li><li><b>Smart ordering (smart-*).</b> Pawns only get the forward bonus, attacked pieces get credit for being rescued, and promotion squares are seen in the look-ahead.</li></ol>
+<h2>In code</h2><pre class="code">cands = sorted(moves, key=quick_score)[:N]
+best = max(cands, key=lambda m: -worst_reply_score(after(m)))</pre>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_heuristic.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Smart-8/80 on both sides. Pawns advance as a line because the position score likes advancement and support; queens stay back on their own side. Trades happen later and are more even: 81 vs 10 at move 56, then a messy 10 pawns vs 10 queens at move 223 - the shortlist-plus-one-reply search sees a capture but not the follow-up, so exchanges are not always profitable.</p></div></div>
+<h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>Cheap: 1-7 ms per move</li><li>Rarely leaves a piece hanging within one reply</li><li>Tunable with a handful of weights (advance, support, hunt, hang, risk)</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Horizon of one reply: misses 2-move tactics</li><li>Elo stops growing after ~40 candidates: extra width does not fix a short horizon</li></ul></div></div>
+<h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>shallow-4</b></td><td>+862</td><td>593</td><td>0.8</td></tr><tr><td><b>base-16</b></td><td>+829</td><td>694</td><td>2.0</td></tr><tr><td><b>wide-40</b></td><td>+930</td><td>741</td><td>3.5</td></tr><tr><td><b>tuned-16</b></td><td>+851</td><td>694</td><td>1.6</td></tr><tr><td><b>tuned-40</b></td><td>+974</td><td>741</td><td>3.8</td></tr><tr><td><b>tactical-4/40</b></td><td>+1058</td><td>800</td><td>2.8</td></tr><tr><td><b>tactical-8/80</b></td><td>+1120</td><td>681</td><td>6.0</td></tr><tr><td><b>smart-8/80</b></td><td>+1139</td><td>765</td><td>7.2</td></tr><tr><td><b>hunter</b></td><td>+813</td><td>619</td><td>1.9</td></tr><tr><td><b>phalanx</b></td><td>+800</td><td>644</td><td>1.6</td></tr><tr><td><b>sprinter</b></td><td>+816</td><td>729</td><td>1.8</td></tr><tr><td><b>reckless</b></td><td>+980</td><td>694</td><td>2.5</td></tr><tr><td><b>cautious</b></td><td>+605</td><td>681</td><td>2.2</td></tr></tbody></table></div>
+<div class="pn"><a href="algo-greedy.html">&larr; Greedy (1-ply)</a><a href="algo-alphabeta.html">Alpha-beta search (the C engine) &rarr;</a></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+</body></html>
