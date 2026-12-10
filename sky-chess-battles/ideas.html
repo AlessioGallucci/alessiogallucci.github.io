@@ -4,7 +4,7 @@
 <style>
 :root{--bg:#fff;--soft:#f7f8fa;--ink:#202124;--mute:#5f6368;--line:#dadce0;--accent:#1a8cff;--accent-d:#0b6fd6;--gold:#f5b800;--silver:#9aa0a6;--bronze:#c77d3a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
 .top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
 .brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
@@ -24,7 +24,7 @@ h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.2px}h3{font-size:16px;marg
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:5px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px}
 .chip:hover{background:var(--soft)}.chip.on{background:#e8f3ff;border-color:var(--accent);color:var(--accent-d);font-weight:600}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
 th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-weight:600}th[data-sort]{cursor:pointer}th[data-sort]:hover{color:var(--accent-d)}
 tbody tr:hover{background:#f3f8ff}td.num{font-variant-numeric:tabular-nums}.rank{width:56px;font-weight:700;color:var(--mute)}
 .medal{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
@@ -36,12 +36,13 @@ svg{width:100%;height:auto}.bl{fill:#3c4043;font-size:13px}.bv{fill:var(--mute);
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.card{padding:14px 16px;transition:box-shadow .15s}.card:hover{box-shadow:0 2px 10px #0000001a}
 .ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#3c4043}
 a.card{display:block;text-decoration:none;color:var(--ink)}a.card:hover{border-color:var(--accent)}a.card p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
-.md{max-width:860px;line-height:1.38}.md li{margin:2px 0}.md p{margin:8px 0}.md h2{margin-top:30px}.md{max-width:none}.md table{margin:12px 0;width:100%}.md th,.md td{white-space:normal;vertical-align:top}.md img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.md pre,pre.code{background:var(--soft);padding:14px;border-radius:8px;overflow:auto;border:1px solid var(--line);font-size:13.5px}
+.md{max-width:860px}.md h2{margin-top:30px}.md{max-width:none}.md table{margin:12px 0;width:100%;display:block;overflow-x:auto}.md th,.md td{white-space:normal;vertical-align:top}.md img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.md pre,pre.code{background:var(--soft);padding:14px;border-radius:8px;overflow:auto;border:1px solid var(--line);font-size:13.5px}
 .md th,.md td{border:1px solid var(--line)}
 video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;display:block;background:#000}
-.lead{font-size:17px;color:var(--mute);max-width:760px;margin:0}.steps{padding-left:22px}.steps li{margin:4px 0}
+.lead{font-size:17px;color:var(--mute);max-width:760px;margin:0}.steps{padding-left:22px}.steps li{margin:8px 0}
 .dg{max-width:760px;margin:auto;display:block}.dt{fill:#202124;font-size:14px}
 .split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.forms figure{margin:0;text-align:center}.forms img,.forms video{width:100%;border-radius:8px;border:1px solid #ddd;margin-top:6px;display:block}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.shots img{width:100%;border-radius:8px;border:1px solid var(--line)}.shots figure{margin:0}
 .back{display:inline-block;margin-bottom:14px;font-size:13.5px}
 footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-top:1px solid var(--line)}
@@ -49,7 +50,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 </head><body>
 <div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html">Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html">Algorithms</a><a href="research.html">Research</a><a href="ideas.html" class=on>Ideas</a><a href="videos.html">Videos</a></div>
 <div class="hero"><div class="in"><h1>Ideas &amp; experiments</h1><p>Open ideas and early experiments.</p></div></div>
-<main><div class="md"><p>Ideas provided by the project owner, newest first within each group. <em>Notes</em> are implementation thoughts, not decisions.</p>
+<main><h2>Starting formations</h2><p class="small">Same armies (100 pawns vs 10 queens), three ways to start the pawns. Each has a video: <code>--formation rows|wedge|stagger</code>.</p><div class="forms"><figure><img src="assets/screens/formation_rows.jpg" alt="rows"><figcaption><b>rows</b></figcaption><video controls playsinline preload="metadata" src="videos/formation_rows.mp4"></video></figure><figure><img src="assets/screens/formation_wedge.jpg" alt="wedge"><figcaption><b>wedge</b></figcaption><video controls playsinline preload="metadata" src="videos/formation_wedge.mp4"></video></figure><figure><img src="assets/screens/formation_stagger.jpg" alt="stagger"><figcaption><b>stagger</b></figcaption><video controls playsinline preload="metadata" src="videos/formation_stagger.mp4"></video></figure></div><h2>Formation A/B</h2><p class="small">engine-d4 on both sides, 100 pawns vs 10 queens, 12 seeds, 300 plies, no sudden death.</p><div class="wrap"><table><thead><tr><th>Formation</th><th>Pawns outnumber queens</th><th>Pawns left (mean)</th></tr></thead><tbody><tr><td><b>rows</b></td><td>1/12</td><td>45.4</td></tr><tr><td><b>wedge</b></td><td>1/12</td><td>54.4</td></tr><tr><td><b>stagger</b></td><td>0/12</td><td>59.4</td></tr></tbody></table></div><div class="md"><p>Ideas provided by the project owner, newest first within each group. <em>Notes</em> are implementation thoughts, not decisions.</p>
 <h2>Open — for the future</h2>
 <table>
 <thead>
@@ -195,40 +196,44 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 </tr>
 </tbody>
 </table>
-<h2>Starting-formation styles (built 2026-12-10)</h2><div class="shots"><figure><img loading="lazy" src="assets/screens/formation_rows.jpg" alt="rows"><figcaption class="small">rows</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_wedge.jpg" alt="wedge"><figcaption class="small">wedge</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_stagger.jpg" alt="stagger"><figcaption class="small">stagger</figcaption></figure></div>
+<h2>Starting-formation styles (built 2026-12-10)</h2>
 <p><code>uv run sky-video --formation rows|wedge|stagger</code> (and <code>sim.setup(..., formation=...)</code>). <strong>rows</strong> is the old
 centred block, <strong>wedge</strong> a pyramid pointing forward (front rank 2 wide, each rank behind 2 wider, so every pawn is
-backed diagonally), <strong>stagger</strong> a checkerboard (every pawn defends and is defended by its diagonals, but needs twice
-the ranks).</p>
-<p>First A/B, 100 pawns vs 10 queens, both sides playing the same bot, 6 seeds, 300 plies, white pieces left at the end:</p>
+backed diagonally), <strong>stagger</strong> a checkerboard <em>front</em> (4 ranks, every pawn defended by its diagonals) on a solid block.
+(A pure checkerboard of 100 pawns needs 20 ranks and runs into the queens, so the front-only version is what ships.)</p>
+<p>A/B, 100 pawns vs 10 queens, <code>engine-d4</code> on both sides, 12 seeds, 300 plies, no sudden death
+(<code>scripts/formation_ab.py</code>, raw numbers in <code>results/data/formation_ab.json</code>):</p>
 <table>
 <thead>
 <tr>
-<th>bot</th>
-<th>rows</th>
-<th>wedge</th>
-<th>stagger</th>
+<th>formation</th>
+<th>pawns left at ply 300 (mean)</th>
+<th>pawn army ahead on material</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>smart-8/80 (heuristic)</td>
-<td>0</td>
-<td>0</td>
-<td>1 (0 in 5 of 6 games)</td>
+<td>rows</td>
+<td>45.4</td>
+<td>1/12</td>
 </tr>
 <tr>
-<td>engine-d4</td>
-<td>mean 36 (0-60)</td>
-<td><strong>mean 47 (33-65)</strong></td>
-<td>mean 7 (0 in 5 of 6 games)</td>
+<td>wedge</td>
+<td>54.4 (+9)</td>
+<td>1/12</td>
+</tr>
+<tr>
+<td>stagger</td>
+<td><strong>59.4 (+14)</strong></td>
+<td>0/12</td>
 </tr>
 </tbody>
 </table>
-<p>Reading: a search engine uses the wedge: the pawn mass is sturdier and never fully wiped out in these 6 games, while
-the heuristic bot loses with any formation. The checkerboard is <em>worse</em>: its loose, spread-out pawns are easy to pick
-off, so "defended" is not enough, compactness matters too. Small sample (6 seeds): a candidate for a proper
-army-Elo A/B, not a conclusion.</p>
+<p>Reading: both defended formations keep more of the pawn army alive (+20% to +30%), the checkerboard front most of all.
+But it does not turn the fight: the queens still come out ahead in nearly every game, so formations are a <em>survival</em>
+lever rather than a way to fix the 100P v 10Q imbalance. (With the sudden-death rule on, the queens win every game in
+every formation: that rule favours the stronger piece mass.) A first small sample: the next step is a proper army-Elo
+A/B with the bots playing mixed matchups.</p>
 <h2>Elo update (2026-12-08)</h2>
 <p><code>engine-d10</code> (depth 10, 1M nodes cap, ~0.4 s/move on 10x20) grounded vs Fairy-Stockfish at 20 ms/move:
 <strong>~1916</strong> (6/6 @1100, 6/6 @1500, 3/6 @1900) vs d8 ~1879. Small sample (6 games/level); gain over d8 is real but
