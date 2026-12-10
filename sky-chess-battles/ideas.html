@@ -185,12 +185,40 @@ pre.code{background:#0c0e17;padding:14px;border-radius:10px;overflow:auto;font-s
 </tr>
 </tbody>
 </table>
-<h2>Future: starting-formation styles (owner idea, 2026-12-08)</h2>
-<p>A <code>--formation</code> option so armies do not always start as a plain block: e.g. <strong>phalanx</strong> (every pawn defended
-by a neighbour — rows staggered so each pawn is covered diagonally), <strong>wedge</strong>, <strong>checker</strong>. Defended
-formations make pawn armies far sturdier against queens, so this is also a balance lever for fairer
-"100 pawns vs 10 queens" style matchups. Needs: a <code>setup()</code> variant in <code>aa_sim.py</code>, and the intro/header
-unchanged (they read the start board). Not built yet.</p>
+<h2>Starting-formation styles (built 2026-12-10)</h2>
+<p><code>uv run sky-video --formation rows|wedge|stagger</code> (and <code>sim.setup(..., formation=...)</code>). <strong>rows</strong> is the old
+centred block, <strong>wedge</strong> a pyramid pointing forward (front rank 2 wide, each rank behind 2 wider, so every pawn is
+backed diagonally), <strong>stagger</strong> a checkerboard (every pawn defends and is defended by its diagonals, but needs twice
+the ranks).</p>
+<p>First A/B, 100 pawns vs 10 queens, both sides playing the same bot, 6 seeds, 300 plies, white pieces left at the end:</p>
+<table>
+<thead>
+<tr>
+<th>bot</th>
+<th>rows</th>
+<th>wedge</th>
+<th>stagger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>smart-8/80 (heuristic)</td>
+<td>0</td>
+<td>0</td>
+<td>1 (0 in 5 of 6 games)</td>
+</tr>
+<tr>
+<td>engine-d4</td>
+<td>mean 36 (0-60)</td>
+<td><strong>mean 47 (33-65)</strong></td>
+<td>mean 7 (0 in 5 of 6 games)</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: a search engine uses the wedge: the pawn mass is sturdier and never fully wiped out in these 6 games, while
+the heuristic bot loses with any formation. The checkerboard is <em>worse</em>: its loose, spread-out pawns are easy to pick
+off, so "defended" is not enough, compactness matters too. Small sample (6 seeds): a candidate for a proper
+army-Elo A/B, not a conclusion.</p>
 <h2>Elo update (2026-12-08)</h2>
 <p><code>engine-d10</code> (depth 10, 1M nodes cap, ~0.4 s/move on 10x20) grounded vs Fairy-Stockfish at 20 ms/move:
 <strong>~1916</strong> (6/6 @1100, 6/6 @1500, 3/6 @1900) vs d8 ~1879. Small sample (6 games/level); gain over d8 is real but
