@@ -4,7 +4,7 @@
 <style>
 :root{--bg:#fff;--soft:#f7f8fa;--ink:#202124;--mute:#5f6368;--line:#dadce0;--accent:#1a8cff;--accent-d:#0b6fd6;--gold:#f5b800;--silver:#9aa0a6;--bronze:#c77d3a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
 .top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
 .brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
@@ -24,7 +24,7 @@ h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.2px}h3{font-size:16px;marg
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:5px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px}
 .chip:hover{background:var(--soft)}.chip.on{background:#e8f3ff;border-color:var(--accent);color:var(--accent-d);font-weight:600}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+th,td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
 th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-weight:600}th[data-sort]{cursor:pointer}th[data-sort]:hover{color:var(--accent-d)}
 tbody tr:hover{background:#f3f8ff}td.num{font-variant-numeric:tabular-nums}.rank{width:56px;font-weight:700;color:var(--mute)}
 .medal{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
@@ -36,10 +36,10 @@ svg{width:100%;height:auto}.bl{fill:#3c4043;font-size:13px}.bv{fill:var(--mute);
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.card{padding:14px 16px;transition:box-shadow .15s}.card:hover{box-shadow:0 2px 10px #0000001a}
 .ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#3c4043}
 a.card{display:block;text-decoration:none;color:var(--ink)}a.card:hover{border-color:var(--accent)}a.card p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
-.md{max-width:860px}.md h2{margin-top:30px}.md{max-width:none}.md table{margin:12px 0;width:100%;display:block;overflow-x:auto}.md th,.md td{white-space:normal;vertical-align:top}.md img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.md pre,pre.code{background:var(--soft);padding:14px;border-radius:8px;overflow:auto;border:1px solid var(--line);font-size:13.5px}
+.md{max-width:860px;line-height:1.38}.md li{margin:2px 0}.md p{margin:8px 0}.md h2{margin-top:30px}.md{max-width:none}.md table{margin:12px 0;width:100%;display:block;overflow-x:auto}.md th,.md td{white-space:normal;vertical-align:top}.md img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.md pre,pre.code{background:var(--soft);padding:14px;border-radius:8px;overflow:auto;border:1px solid var(--line);font-size:13.5px}
 .md th,.md td{border:1px solid var(--line)}
 video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;display:block;background:#000}
-.lead{font-size:17px;color:var(--mute);max-width:760px;margin:0}.steps{padding-left:22px}.steps li{margin:8px 0}
+.lead{font-size:17px;color:var(--mute);max-width:760px;margin:0}.steps{padding-left:22px}.steps li{margin:4px 0}
 .dg{max-width:760px;margin:auto;display:block}.dt{fill:#202124;font-size:14px}
 .split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
 .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.forms figure{margin:0;text-align:center}.forms img,.forms video{width:100%;border-radius:8px;border:1px solid #ddd;margin-top:6px;display:block}
@@ -196,7 +196,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 </tr>
 </tbody>
 </table>
-<h2>Starting-formation styles (built 2026-12-10)</h2>
+<h2>Starting-formation styles (built 2026-12-10)</h2><div class="shots"><figure><img loading="lazy" src="assets/screens/formation_rows.jpg" alt="rows"><figcaption class="small">rows</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_wedge.jpg" alt="wedge"><figcaption class="small">wedge</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_stagger.jpg" alt="stagger"><figcaption class="small">stagger</figcaption></figure></div>
 <p><code>uv run sky-video --formation rows|wedge|stagger</code> (and <code>sim.setup(..., formation=...)</code>). <strong>rows</strong> is the old
 centred block, <strong>wedge</strong> a pyramid pointing forward (front rank 2 wide, each rank behind 2 wider, so every pawn is
 backed diagonally), <strong>stagger</strong> a checkerboard <em>front</em> (4 ranks, every pawn defended by its diagonals) on a solid block.
