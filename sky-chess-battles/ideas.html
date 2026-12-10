@@ -49,7 +49,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 </head><body>
 <div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html">Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html">Algorithms</a><a href="research.html">Research</a><a href="ideas.html" class=on>Ideas</a><a href="videos.html">Videos</a></div>
 <div class="hero"><div class="in"><h1>Ideas &amp; experiments</h1><p>Open ideas and early experiments.</p></div></div>
-<main><h2>Starting formations</h2><p class="small">Same armies (100 pawns vs 10 queens), three ways to start the pawns. Each has a video: <code>--formation rows|wedge|stagger</code>.</p><div class="forms"><figure><img src="assets/screens/formation_rows.jpg" alt="rows"><figcaption><b>rows</b></figcaption></figure><figure><img src="assets/screens/formation_wedge.jpg" alt="wedge"><figcaption><b>wedge</b></figcaption></figure><figure><img src="assets/screens/formation_stagger.jpg" alt="stagger"><figcaption><b>stagger</b></figcaption></figure></div><div class="md"><p>Ideas provided by the project owner, newest first within each group. <em>Notes</em> are implementation thoughts, not decisions.</p>
+<main><div class="md"><p>Ideas provided by the project owner, newest first within each group. <em>Notes</em> are implementation thoughts, not decisions.</p>
 <h2>Open — for the future</h2>
 <table>
 <thead>
@@ -195,7 +195,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 </tr>
 </tbody>
 </table>
-<h2>Starting-formation styles (built 2026-12-10)</h2>
+<h2>Starting-formation styles (built 2026-12-10)</h2><div class="shots"><figure><img loading="lazy" src="assets/screens/formation_rows.jpg" alt="rows"><figcaption class="small">rows</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_wedge.jpg" alt="wedge"><figcaption class="small">wedge</figcaption></figure><figure><img loading="lazy" src="assets/screens/formation_stagger.jpg" alt="stagger"><figcaption class="small">stagger</figcaption></figure></div>
 <p><code>uv run sky-video --formation rows|wedge|stagger</code> (and <code>sim.setup(..., formation=...)</code>). <strong>rows</strong> is the old
 centred block, <strong>wedge</strong> a pyramid pointing forward (front rank 2 wide, each rank behind 2 wider, so every pawn is
 backed diagonally), <strong>stagger</strong> a checkerboard (every pawn defends and is defended by its diagonals, but needs twice
