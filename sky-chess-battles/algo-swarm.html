@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
     eps = [noise() for _ in range(PAIRS)]
     scores = [play(theta + s*e) for e in eps for s in (+SIGMA, -SIGMA)]
     theta += LR * rank_gradient(eps, scores)</pre>
-<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_swarm.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Evolved 55-weight swarm policy (swarm-es2): a very aggressive trade-off game. 100 vs 10 at move 56, then the armies collide and at move 297 only 11 pawns and 4 queens remain. It trades pieces much faster than any search engine, which is exactly why it scores so well in army games - and why it would be hard to beat in this matchup but has no chess strength of its own.</p></div></div>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_swarm.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p></p></div></div>
 <h2>The maths</h2><div class="maths">
 <h3>Measuring strength: the Elo model</h3>
 <p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>
