@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
         if score &gt;= beta: return beta      # cut-off
         alpha = max(alpha, score)
     return alpha</pre>
-<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_alphabeta.mp4#t=0.1"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p></p></div></div>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_alphabeta.mp4#t=0.1"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>The depth-6 engine on both sides is patient. At move 56 nothing has been traded at all (100 vs 10) and at move 297 it is still 86 pawns vs 9 queens: it only captures when the search proves the piece cannot be recaptured, so the queens keep their distance and the pawns advance in solid ranks. It rarely loses a piece for free - at the price of long, quiet phases.</p></div></div>
 <h2>The maths</h2><div class="maths">
 <h3>Measuring strength: the Elo model</h3>
 <p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>
