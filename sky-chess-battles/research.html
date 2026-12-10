@@ -160,6 +160,33 @@ mobility was already known to be harmful (queens roam into pawn swarms). The paw
    plays). My early claim that "army games can't see engine strength" was partly this artefact. Videos still use it, but only
    the stronger side presses, with safe captures, because making both sides grab any capture made bishops suicidal.</li>
 </ol>
+<h2>Follow-up 2026-12-10: two more levers on top of engine v2 (fair army suite, equal nodes)</h2>
+<p><code>uv run python scripts/match.py "e2:rootpvs=1,null=1,fut=150,lmr=1" "&lt;cand&gt;" --balanced --z 100 --target-se 20 --max-pairs 48</code></p>
+<table>
+<thead>
+<tr>
+<th>candidate (on top of v2)</th>
+<th>Elo vs v2</th>
+<th>ms/move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+ pawn structure (support 8, phalanx 4, passed 15)</td>
+<td><strong>+4 ± 32</strong> (no difference)</td>
+<td>26 vs 13 (2x slower)</td>
+</tr>
+<tr>
+<td>+ a <em>tiny</em> mobility bonus (1 per knight/bishop/rook square)</td>
+<td><strong>-167 ± 36</strong> (worse)</td>
+<td>20 vs 20</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: (1) pawn structure was worth +798 Elo over a plain engine, but once v2's pruning is in it adds nothing measurable here and costs
+double the time, so v2 stays as it is. (2) Even a <em>one-centipawn-per-square</em> mobility term loses 167 Elo in army fights: it is not the
+weight that is wrong, any mobility term pulls the engine away from contact and in these games trades decide. Mobility stays off for army play
+(it still wins in real chess). Next lever to try: piece-square tables / Texel tuning of the existing weights.</p>
 <h2>Why these changes (what strong engines do)</h2>
 <p>Standard handcrafted-engine recipe, per the <a href="https://www.chessprogramming.org/Evaluation">Chess Programming Wiki</a>: material +
 piece-square tables + mobility + pawn structure, tuned automatically (Texel / PeSTO-style, see
