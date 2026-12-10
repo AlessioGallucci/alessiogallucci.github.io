@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 <h2>In code</h2><pre class="code">x = one_hot_planes(board)          # 2000 inputs
 h = clip(W1 @ x + b1, 0, 1)          # 32 hidden
 score = material(board) + 100 * (w2 @ h + b2)</pre>
-<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_neural.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p></p></div></div>
+<h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_neural.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Search depth 4 with the learned net on top of the hand evaluation (nn-v3-d4). Early game looks like the other engines (95 vs 10 at move 56); by move 297 it is 62 pawns vs 10 queens: the queens survive intact and chip away at the pawn mass, a slower trade than the pawn-structure engine.</p></div></div>
 <h2>The maths</h2><div class="maths">
 <h3>Measuring strength: the Elo model</h3>
 <p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>

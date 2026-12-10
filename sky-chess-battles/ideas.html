@@ -84,8 +84,8 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 <td>Technically works (verified: the <code>fairy-stockfish-linux</code> binary accepts a custom 12 × 10 variant). Parked because armies shrink to ~36 pawns vs 4 queens, which is "not fun enough". Could return as a "serious engine game" style.</td>
 </tr>
 <tr>
-<td><strong>Shrinking board to force a finish</strong> (backlog, 2026-12-10)</td>
-<td>After N plies, every move (or every k moves) one more square becomes blocked: drawn in a different colour, no piece may enter or capture there, so the <em>visible</em> playing area shrinks while the screen stays the same size. Replaces the stall rule / sudden death with something spectators can read. Design questions: order of blocking (rings from the edges inward, or random), what happens to a piece standing on a square that gets blocked (removed? only empty squares are eligible?), and the engine/bots need the blocked set in move generation and in the transposition-table key. Touches <code>sim.Game.moves</code>, <code>engine.c</code>, the renderer and the sudden-death logic. Not started.</td>
+<td><strong>Shrinking board to force a finish</strong></td>
+<td>✅ Done (2026-12-10): <code>sky-video --shrink-after PLY [--shrink-every N]</code>, <code>sim.play(..., shrink_after=...)</code>. From that ply one more <em>empty</em> square is blocked every N plies, always the one closest to the border (the centre goes last; ties random, seeded), drawn dark and hatched, flashing red when it appears. Blocked squares are walls for every piece and for the C engine (<code>WALL</code> cell in <code>engine.c</code>, part of the hash); a piece is never removed, only empty squares are blocked. It replaces the stall rule and sudden death while on. Still open: use it in Elo/strength matches, other orders (random, spiral), and a per-army default.</td>
 </tr>
 <tr>
 <td><strong>Own repo for this project</strong></td>
