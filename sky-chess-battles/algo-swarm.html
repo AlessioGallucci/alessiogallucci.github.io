@@ -6,10 +6,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
-.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
-.top a{text-decoration:none;color:var(--mute);padding:0 12px;height:56px;display:flex;align-items:center;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
-.top a:hover{color:var(--ink);background:var(--soft)}.top a.on{color:var(--accent-d);border-bottom-color:var(--accent)}
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 12px;overflow-y:auto;z-index:10}
+.brand{display:block;font-weight:800;font-size:19px;letter-spacing:-.3px;padding:2px 10px 16px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand i{font-style:normal;color:var(--accent)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#80868b;font-weight:600;padding:14px 12px 4px}
+.side a.nav{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;font-weight:500;margin:1px 0}
+.side a.nav b{width:20px;text-align:center;font-weight:400;font-size:16px;color:#80868b}
+.side a.nav:hover{background:var(--soft);color:var(--ink)}.side a.nav.on{background:#e8f3ff;color:var(--accent-d);font-weight:600}.side a.nav.on b{color:var(--accent-d)}
+.side a.nav.sub{padding:5px 12px 5px 44px;font-size:13.5px;border-radius:8px;margin:0}.side a.nav.sub.on{background:#e8f3ff}
+.page{margin-left:230px}
+.maths h3{font-size:16px;margin:22px 0 6px}.maths p,.maths li{max-width:860px}.maths .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.maths table{margin:10px 0}.maths td,.maths th{white-space:normal}
+@media(max-width:820px){.side{position:sticky;width:auto;bottom:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.grp{display:none}.page{margin-left:0}.brand{padding:0 10px 0 0}.side a.nav b{display:none}}
 .hero{background:var(--soft);border-bottom:1px solid var(--line)}.hero .in{max-width:1120px;margin:auto;padding:34px 20px 26px}
 .hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.6px}.hero p{margin:0;color:var(--mute);max-width:760px;font-size:16px}
 main{max-width:1120px;margin:auto;padding:26px 20px 80px}
@@ -48,8 +54,8 @@ video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;disp
 footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-top:1px solid var(--line)}
 </style>
 </head><body>
-<div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html">Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></div>
-<div class="hero"><div class="in"><h1>Swarm policy (evolution strategy)</h1><p class="lead">Species brains, but trained properly: 55 weights tuned by an evolution strategy against real sparring partners. Still no search, and the strongest army-game bots so far.</p></div></div>
+<aside class="side"><a class="brand" href="index.html">Sky<i>Chess</i> Battles</a><div class="grp">Project</div><a class="nav" href="index.html"><b>⌂</b>Overview</a><a class="nav" href="status.html"><b>≡</b>Status</a><a class="nav" href="videos.html"><b>▶</b>Videos</a><a class="nav" href="top-videos.html"><b>🏆</b>Top videos</a><div class="grp">Bots</div><a class="nav" href="leaderboard.html"><b>★</b>Leaderboard</a><a class="nav" href="charts.html"><b>▥</b>Charts</a><div class="grp">Algorithms</div><a class="nav" href="algorithms.html"><b>⚙</b>Overview</a><a class="nav sub" href="algo-random.html"><b></b>Random</a><a class="nav sub" href="algo-greedy.html"><b></b>Greedy</a><a class="nav sub" href="algo-heuristic.html"><b></b>Heuristic search</a><a class="nav sub" href="algo-alphabeta.html"><b></b>Alpha-beta</a><a class="nav sub" href="algo-evaluation.html"><b></b>Evaluation terms</a><a class="nav sub" href="algo-neural.html"><b></b>Neural eval</a><a class="nav sub" href="algo-brains.html"><b></b>Species brains</a><a class="nav on sub" href="algo-swarm.html"><b></b>Swarm policy</a><div class="grp">Lab</div><a class="nav" href="research.html"><b>⚗</b>Research</a><a class="nav" href="ideas.html"><b>✦</b>Ideas</a></aside>
+<div class="page"><div class="hero"><div class="in"><h1>Swarm policy (evolution strategy)</h1><p class="lead">Species brains, but trained properly: 55 weights tuned by an evolution strategy against real sparring partners. Still no search, and the strongest army-game bots so far.</p></div></div>
 <main><a class="back" href="algorithms.html">&larr; All algorithms</a>
 <div class="panel"><svg viewBox="0 0 760 150" class="dg"><rect x="10" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="70" y="57" text-anchor="middle" class="dt">Cloud of</text><text x="70" y="75" text-anchor="middle" class="dt">weight vectors</text><text x="70" y="93" text-anchor="middle" class="dt">around theta</text><path d="M135 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="165" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="225" y="57" text-anchor="middle" class="dt">Each plays</text><text x="225" y="75" text-anchor="middle" class="dt">100P v 10Q</text><text x="225" y="93" text-anchor="middle" class="dt">both colours</text><path d="M290 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="320" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="380" y="66" text-anchor="middle" class="dt">Rank the</text><text x="380" y="84" text-anchor="middle" class="dt">results</text><path d="M444 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="474" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="535" y="57" text-anchor="middle" class="dt">Move theta</text><text x="535" y="75" text-anchor="middle" class="dt">toward the</text><text x="535" y="93" text-anchor="middle" class="dt">winners</text><path d="M599 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="629" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="690" y="75" text-anchor="middle" class="dt">Repeat</text></svg></div>
 <h2>How it works</h2><ol class="steps"><li><b>Same idea, more features.</b> Per species 11 features: capture, risk, escape, forward, cohesion, aggression, supported, bias, crowd, mass, centre. 5 species x 11 = 55 numbers.</li><li><b>Evolution happens between games.</b> Pieces never reproduce inside a game. A generation is a cloud of candidate vectors theta + sigma * noise (and the mirror image, &#x27;antithetic sampling&#x27;). Each candidate plays the real board in both colours against sparring bots.</li><li><b>Rank-shaped fitness.</b> Fitness = result (70%) + species survival (30%). Ranks, not raw scores, drive the update, so one lucky game cannot dominate. theta moves toward the better candidates.</li><li><b>Stages.</b> swarm-es: easy sparring (depth-2 engine, greedy). swarm-es2: continued against engine-d4 and smart-8/80. swarm-mix: mixed armies and co-evolution with a hall of fame. swarm-surv: selfish ablation, fitness is survival only, no win reward.</li></ol>
@@ -58,8 +64,52 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
     scores = [play(theta + s*e) for e in eps for s in (+SIGMA, -SIGMA)]
     theta += LR * rank_gradient(eps, scores)</pre>
 <h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_swarm.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Evolved 55-weight swarm policy (swarm-es2): a very aggressive trade-off game. 100 vs 10 at move 56, then the armies collide and at move 297 only 11 pawns and 4 queens remain. It trades pieces much faster than any search engine, which is exactly why it scores so well in army games - and why it would be hard to beat in this matchup but has no chess strength of its own.</p></div></div>
+<h2>The maths</h2><div class="maths">
+<h3>Measuring strength: the Elo model</h3>
+<p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>
+\[ \mathbb{E}[S_A]=\frac{1}{1+10^{-(R_A-R_B)/400}} ,\qquad R_A-R_B = 400\log_{10}\frac{p}{1-p},\; p=\hat{\mathbb E}[S_A]. \]
+<p>The army scale is anchored at <b>random = 0</b>. Ratings are the maximum-likelihood fit to all pairwise results, with a bootstrap standard deviation (the "±").
+Every pairing is played in <i>both colours</i> as a pair, because the side with 100 pawns and the side with 10 queens are not symmetric; the pair
+score cancels the role advantage. Sequential tests stop when \(|\widehat{\Delta R}|>z\cdot \mathrm{se}\) (or when \(\mathrm{se}\) is below a target).
+Stopping early biases the estimate upward, so winners are confirmed with a stricter \(z\) on fresh seeds.</p>
+
+<h3>Policy</h3>
+<p>Same structure as the species brains with 11 features per species, so the genome is \(\theta\in\mathbb R^{55}\) (5 species × 11). The three added features:</p>
+<table><thead><tr><th>feature</th><th>definition</th></tr></thead><tbody>
+<tr><td>crowd</td><td>friends in the 8 squares around the destination, divided by 8</td></tr>
+<tr><td>mass</td><td>\([d_\infty(\text{src},\bar x_{\text{foe}})-d_\infty(\text{dest},\bar x_{\text{foe}})]/H\), distance change to the enemy centroid</td></tr>
+<tr><td>centre</td><td>\(-|x_{\text{dest}}-x_{\text{mid}}|/W\)</td></tr>
+</tbody></table>
+<p>The other eight (capture, risk, escape, forward, cohesion, aggression, supported, bias) are as in the species brains. The move played is
+\(\arg\max_m w_{k(m)}^{\top}\phi(m)\) over all pieces.</p>
+<h3>Why an evolution strategy</h3>
+<p>The objective \(F(\theta)\) is the expected game result: noisy, non-differentiable, and each evaluation costs full games. A natural-evolution-strategy (OpenAI-ES) step estimates the gradient of the <i>smoothed</i> objective
+\(J(\theta)=\mathbb E_{\varepsilon\sim\mathcal N(0,I)}\,F(\theta+\sigma\varepsilon)\) using only function values:</p>
+\[ \nabla_\theta J(\theta)=\frac{1}{\sigma}\,\mathbb E_{\varepsilon}\big[F(\theta+\sigma\varepsilon)\,\varepsilon\big]. \]
+<h3>Antithetic sampling and rank shaping</h3>
+<p>Each generation draws \(P=8\) noise vectors \(\varepsilon_p\) and evaluates both \(\theta\pm\sigma\varepsilon_p\) (16 candidates). Antithetic pairs cancel the even-order terms of the Taylor expansion, reducing variance.
+Raw fitnesses are replaced by centred ranks \(u_i=\tfrac{\operatorname{rank}(F_i)}{n-1}-\tfrac12\in[-\tfrac12,\tfrac12]\), so one lucky game cannot dominate the step. The update is</p>
+\[ \theta\leftarrow\theta+\frac{\alpha}{P}\sum_{p=1}^{P}\big(u_p^{+}-u_p^{-}\big)\,\varepsilon_p,\qquad \sigma=0.35,\ \alpha=0.25,\ P=8. \]
+<h3>Fitness</h3>
+\[ F(\theta)=0.7\,\bar r+0.3\,\bar s,\qquad \bar r=\text{mean game result},\quad \bar s=\frac1T\sum_t\frac15\sum_k\frac{a_k(t)}{a_k(0)}, \]
+<p>averaged over both colours and over the sparring bots (a depth-2 engine and greedy for <code>swarm-es</code>; the depth-4 engine and <code>smart-8/80</code> for stage two). Pieces never reproduce inside a game; evolution happens <b>between</b> games.</p>
+<h3>Variants</h3>
+<table><thead><tr><th>bot</th><th>training signal</th></tr></thead><tbody>
+<tr><td><code>swarm-es</code></td><td>easy sparring partners</td></tr>
+<tr><td><code>swarm-es2</code></td><td>continued against the depth-4 engine and the smart heuristic (the strongest army bot)</td></tr>
+<tr><td><code>swarm-mix</code></td><td>random armies and co-evolution against a hall of fame</td></tr>
+<tr><td><code>swarm-surv</code></td><td>selfish ablation: \(F=\bar s\) only, no win reward</td></tr>
+</tbody></table>
+<h3>Caveats</h3>
+<ul>
+<li>Training and evaluation share the same game (100 pawns v 10 queens), so Army Elo partly measures how well the policy fits that matchup. Mixed-army training addresses this.</li>
+<li>No chess Elo exists for the swarm bots: the policy is defined on the 10×20 army board only.</li>
+<li>Rating saturates at the top of the table, where the standard error of the Elo fit is largest (about ±50).</li>
+</ul>
+</div>
 <h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>Top of the army-game Elo table with zero search</li><li>Fast and looks swarm-like</li><li>Training is simple and parallel</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Only measured in the army game so far: no chess Elo</li><li>Strength depends on its sparring partners and the matchups it trained on</li></ul></div></div>
 <h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>swarm-es</b></td><td>+1294</td><td>601</td><td>2.6</td></tr><tr><td><b>swarm-es2</b></td><td>+1351</td><td>534</td><td>3.0</td></tr><tr><td><b>swarm-mix</b></td><td>+1327</td><td>534</td><td>3.5</td></tr><tr><td><b>swarm-surv</b></td><td>+1310</td><td>456</td><td>3.3</td></tr></tbody></table></div>
-</main>
-<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});</script></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer></div>
 </body></html>

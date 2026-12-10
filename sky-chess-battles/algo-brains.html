@@ -6,10 +6,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
-.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
-.top a{text-decoration:none;color:var(--mute);padding:0 12px;height:56px;display:flex;align-items:center;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
-.top a:hover{color:var(--ink);background:var(--soft)}.top a.on{color:var(--accent-d);border-bottom-color:var(--accent)}
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 12px;overflow-y:auto;z-index:10}
+.brand{display:block;font-weight:800;font-size:19px;letter-spacing:-.3px;padding:2px 10px 16px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand i{font-style:normal;color:var(--accent)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#80868b;font-weight:600;padding:14px 12px 4px}
+.side a.nav{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;font-weight:500;margin:1px 0}
+.side a.nav b{width:20px;text-align:center;font-weight:400;font-size:16px;color:#80868b}
+.side a.nav:hover{background:var(--soft);color:var(--ink)}.side a.nav.on{background:#e8f3ff;color:var(--accent-d);font-weight:600}.side a.nav.on b{color:var(--accent-d)}
+.side a.nav.sub{padding:5px 12px 5px 44px;font-size:13.5px;border-radius:8px;margin:0}.side a.nav.sub.on{background:#e8f3ff}
+.page{margin-left:230px}
+.maths h3{font-size:16px;margin:22px 0 6px}.maths p,.maths li{max-width:860px}.maths .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.maths table{margin:10px 0}.maths td,.maths th{white-space:normal}
+@media(max-width:820px){.side{position:sticky;width:auto;bottom:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.grp{display:none}.page{margin-left:0}.brand{padding:0 10px 0 0}.side a.nav b{display:none}}
 .hero{background:var(--soft);border-bottom:1px solid var(--line)}.hero .in{max-width:1120px;margin:auto;padding:34px 20px 26px}
 .hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.6px}.hero p{margin:0;color:var(--mute);max-width:760px;font-size:16px}
 main{max-width:1120px;margin:auto;padding:26px 20px 80px}
@@ -48,15 +54,58 @@ video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;disp
 footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-top:1px solid var(--line)}
 </style>
 </head><body>
-<div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html">Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></div>
-<div class="hero"><div class="in"><h1>Species brains (genetic algorithm)</h1><p class="lead">No search at all. Every piece type has its own tiny &#x27;instinct&#x27; of 8 weights, evolved by a genetic algorithm for the survival of that species.</p></div></div>
+<aside class="side"><a class="brand" href="index.html">Sky<i>Chess</i> Battles</a><div class="grp">Project</div><a class="nav" href="index.html"><b>⌂</b>Overview</a><a class="nav" href="status.html"><b>≡</b>Status</a><a class="nav" href="videos.html"><b>▶</b>Videos</a><a class="nav" href="top-videos.html"><b>🏆</b>Top videos</a><div class="grp">Bots</div><a class="nav" href="leaderboard.html"><b>★</b>Leaderboard</a><a class="nav" href="charts.html"><b>▥</b>Charts</a><div class="grp">Algorithms</div><a class="nav" href="algorithms.html"><b>⚙</b>Overview</a><a class="nav sub" href="algo-random.html"><b></b>Random</a><a class="nav sub" href="algo-greedy.html"><b></b>Greedy</a><a class="nav sub" href="algo-heuristic.html"><b></b>Heuristic search</a><a class="nav sub" href="algo-alphabeta.html"><b></b>Alpha-beta</a><a class="nav sub" href="algo-evaluation.html"><b></b>Evaluation terms</a><a class="nav sub" href="algo-neural.html"><b></b>Neural eval</a><a class="nav on sub" href="algo-brains.html"><b></b>Species brains</a><a class="nav sub" href="algo-swarm.html"><b></b>Swarm policy</a><div class="grp">Lab</div><a class="nav" href="research.html"><b>⚗</b>Research</a><a class="nav" href="ideas.html"><b>✦</b>Ideas</a></aside>
+<div class="page"><div class="hero"><div class="in"><h1>Species brains (genetic algorithm)</h1><p class="lead">No search at all. Every piece type has its own tiny &#x27;instinct&#x27; of 8 weights, evolved by a genetic algorithm for the survival of that species.</p></div></div>
 <main><a class="back" href="algorithms.html">&larr; All algorithms</a>
 <div class="panel"><svg viewBox="0 0 760 150" class="dg"><rect x="10" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="70" y="57" text-anchor="middle" class="dt">Random brains</text><text x="70" y="75" text-anchor="middle" class="dt">(8 weights x 5</text><text x="70" y="93" text-anchor="middle" class="dt">species)</text><path d="M135 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="165" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="225" y="66" text-anchor="middle" class="dt">Each plays</text><text x="225" y="84" text-anchor="middle" class="dt">games</text><path d="M290 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="320" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="380" y="48" text-anchor="middle" class="dt">Fitness =</text><text x="380" y="66" text-anchor="middle" class="dt">species</text><text x="380" y="84" text-anchor="middle" class="dt">survival (+</text><text x="380" y="102" text-anchor="middle" class="dt">win bonus)</text><path d="M444 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="474" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="535" y="57" text-anchor="middle" class="dt">Keep the best,</text><text x="535" y="75" text-anchor="middle" class="dt">mix species,</text><text x="535" y="93" text-anchor="middle" class="dt">mutate</text><path d="M599 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="629" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#ff7a7a" stroke-width="2"/><text x="690" y="75" text-anchor="middle" class="dt">Repeat 20x</text></svg></div>
 <h2>How it works</h2><ol class="steps"><li><b>A brain per species.</b> Pawns, knights, bishops, rooks and queens each own a weight vector over 8 move features: capture, risk, escape, forward, cohesion, aggression, supported, bias.</li><li><b>Every piece proposes.</b> Each piece scores its own legal moves with its species&#x27; weights. The army plays the single best-scoring proposal.</li><li><b>Evolve.</b> 16 genomes of 40 numbers play games; fitness = how much of each species survives, plus a bonus for winning. The best are kept, species-level crossover mixes brains, mutation adds noise (decaying each generation).</li><li><b>A lesson learned.</b> When a draw earned reward the species evolved cowardice: never engage, everyone survives. Paying only for wins removed it.</li></ol>
 <h2>In code</h2><pre class="code">move = max((score(piece.species, m) for piece in army for m in piece.moves), key=itemgetter(0))</pre>
 <h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_brains.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>No search, only per-species instincts (brain-evolved). The pawns march forward as one block and a pawn promotes: at move 297 there is a white queen among 41 pawns facing 5 queens. Movement looks organic, swarm-like and aggressive rather than careful; losses are heavier on both sides (45 and 36 units on the progress bars).</p></div></div>
+<h2>The maths</h2><div class="maths">
+<h3>Measuring strength: the Elo model</h3>
+<p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>
+\[ \mathbb{E}[S_A]=\frac{1}{1+10^{-(R_A-R_B)/400}} ,\qquad R_A-R_B = 400\log_{10}\frac{p}{1-p},\; p=\hat{\mathbb E}[S_A]. \]
+<p>The army scale is anchored at <b>random = 0</b>. Ratings are the maximum-likelihood fit to all pairwise results, with a bootstrap standard deviation (the "±").
+Every pairing is played in <i>both colours</i> as a pair, because the side with 100 pawns and the side with 10 queens are not symmetric; the pair
+score cancels the role advantage. Sequential tests stop when \(|\widehat{\Delta R}|>z\cdot \mathrm{se}\) (or when \(\mathrm{se}\) is below a target).
+Stopping early biases the estimate upward, so winners are confirmed with a stricter \(z\) on fresh seeds.</p>
+
+<h3>Policy</h3>
+<p>Every piece type \(k\in\{P,N,B,R,Q\}\) owns a weight vector \(w_k\in\mathbb R^{8}\). For a candidate move \(m\) by a piece of type \(k\) compute a feature vector
+\(\phi(m)\in\mathbb R^{8}\) and its score; the army plays the global argmax:</p>
+\[ \operatorname{score}(m)=w_{k(m)}^{\top}\phi(m)+10^{-3}\epsilon,\qquad m^\*=\arg\max_{m}\operatorname{score}(m). \]
+<table><thead><tr><th>feature</th><th>definition</th></tr></thead><tbody>
+<tr><td>capture</td><td>\(V[\text{victim}]/9\)</td></tr>
+<tr><td>risk</td><td>\(\max(0,\,V[k]-V[\text{victim}])/9\) if the target square is attacked and defended; \(V[k]/9\) if undefended</td></tr>
+<tr><td>escape</td><td>\(V[k]/9\) if the piece is currently attacked and not adequately defended</td></tr>
+<tr><td>forward</td><td>\(\Delta\text{rank}\cdot\text{dir}/H\)</td></tr>
+<tr><td>cohesion</td><td>\(-d_\infty(\text{dest},\text{nearest friend})/H\)</td></tr>
+<tr><td>aggression</td><td>\([d_\infty(\text{src},\text{nearest foe})-d_\infty(\text{dest},\text{nearest foe})]/H\)</td></tr>
+<tr><td>supported</td><td>\(\mathbb 1[\text{dest defended by own side}]\)</td></tr>
+<tr><td>bias</td><td>constant 1</td></tr>
+</tbody></table>
+<p>The genome is \(g=(w_P,w_N,w_B,w_R,w_Q)\in\mathbb R^{40}\). The prior is hand-set: capture 3, risk −3, escape 2, forward 0.6, cohesion 0.3, aggression 0.3, supported 0.5, bias 0.</p>
+<h3>Fitness</h3>
+<p>For each species \(k\) let \(a_k(t)/a_k(0)\) be its surviving fraction at ply \(t\). Fitness over a horizon \(T\) (220 plies) is the time-averaged species survival plus a win bonus:</p>
+\[ F(g)=\frac1T\sum_{t=1}^{T}\frac{1}{5}\sum_{k}\frac{a_k(t)}{a_k(0)}\;+\;3\cdot\mathbb 1[\text{win}], \]
+<p>averaged over both colours and two seeds against a depth-3 engine. Rewarding survival <i>over time</i> gives signal even in lost games.</p>
+<h3>Genetic algorithm</h3>
+<ol class="steps">
+<li>Initial population of 16: the prior plus Gaussian mutations \(\sigma=0.6\).</li>
+<li>Evaluate every genome (same seeds each generation, so elites keep their score).</li>
+<li>Keep the 4 best (<b>elitism</b>).</li>
+<li><b>Species-level crossover</b>: child's \(w_k\) comes wholesale from one of two elite parents, \(P(\text{parent})=\tfrac12\) per species, so a working species brain is never torn apart.</li>
+<li><b>Mutation</b>: \(g\leftarrow g+\mathcal N(0,\sigma_t^2 I)\) with \(\sigma_t=0.30\cdot0.9^{t}\) (annealing).</li>
+</ol>
+<h3>A reward-hacking lesson</h3>
+<p>When a draw earned reward the species evolved <i>cowardice</i>: never engage, everyone survives, fitness is high. The fix is the objective, not the optimiser: pay only for wins
+(a draw scores 0), so the optimum requires fighting. This is the standard failure of evolving against a proxy fitness.</p>
+<h3>Limits</h3>
+<p>Instinct alone (a linear score of local features, no lookahead) loses to even a 2-ply search: it cannot represent a plan or a two-move tactic. Its value is the emergent, swarm-like behaviour on video and the instant moves.</p>
+</div>
 <h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>Emergent, swarm-like movement that looks alive on video</li><li>Instant moves: no search</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Instinct alone is weak: loses to even a 2-ply search</li><li>Features are local, so no plans, no tactics</li></ul></div></div>
 <h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>brain-evolved</b></td><td>+918</td><td>483</td><td>–</td></tr></tbody></table></div>
-</main>
-<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});</script></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer></div>
 </body></html>

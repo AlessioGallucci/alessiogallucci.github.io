@@ -6,10 +6,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
-.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
-.top a{text-decoration:none;color:var(--mute);padding:0 12px;height:56px;display:flex;align-items:center;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
-.top a:hover{color:var(--ink);background:var(--soft)}.top a.on{color:var(--accent-d);border-bottom-color:var(--accent)}
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;background:#fff;border-right:1px solid var(--line);padding:18px 12px;overflow-y:auto;z-index:10}
+.brand{display:block;font-weight:800;font-size:19px;letter-spacing:-.3px;padding:2px 10px 16px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand i{font-style:normal;color:var(--accent)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#80868b;font-weight:600;padding:14px 12px 4px}
+.side a.nav{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;font-weight:500;margin:1px 0}
+.side a.nav b{width:20px;text-align:center;font-weight:400;font-size:16px;color:#80868b}
+.side a.nav:hover{background:var(--soft);color:var(--ink)}.side a.nav.on{background:#e8f3ff;color:var(--accent-d);font-weight:600}.side a.nav.on b{color:var(--accent-d)}
+.side a.nav.sub{padding:5px 12px 5px 44px;font-size:13.5px;border-radius:8px;margin:0}.side a.nav.sub.on{background:#e8f3ff}
+.page{margin-left:230px}
+.maths h3{font-size:16px;margin:22px 0 6px}.maths p,.maths li{max-width:860px}.maths .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.maths table{margin:10px 0}.maths td,.maths th{white-space:normal}
+@media(max-width:820px){.side{position:sticky;width:auto;bottom:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.grp{display:none}.page{margin-left:0}.brand{padding:0 10px 0 0}.side a.nav b{display:none}}
 .hero{background:var(--soft);border-bottom:1px solid var(--line)}.hero .in{max-width:1120px;margin:auto;padding:34px 20px 26px}
 .hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.6px}.hero p{margin:0;color:var(--mute);max-width:760px;font-size:16px}
 main{max-width:1120px;margin:auto;padding:26px 20px 80px}
@@ -48,16 +54,55 @@ video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;disp
 footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-top:1px solid var(--line)}
 </style>
 </head><body>
-<div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html">Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html" class=on>Algorithms</a><a href="research.html">Research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></div>
-<div class="hero"><div class="in"><h1>Evaluation: pawn structure and mobility</h1><p class="lead">Same search as the alpha-beta engine, but a better idea of what a &#x27;good position&#x27; looks like at the leaves.</p></div></div>
+<aside class="side"><a class="brand" href="index.html">Sky<i>Chess</i> Battles</a><div class="grp">Project</div><a class="nav" href="index.html"><b>⌂</b>Overview</a><a class="nav" href="status.html"><b>≡</b>Status</a><a class="nav" href="videos.html"><b>▶</b>Videos</a><a class="nav" href="top-videos.html"><b>🏆</b>Top videos</a><div class="grp">Bots</div><a class="nav" href="leaderboard.html"><b>★</b>Leaderboard</a><a class="nav" href="charts.html"><b>▥</b>Charts</a><div class="grp">Algorithms</div><a class="nav" href="algorithms.html"><b>⚙</b>Overview</a><a class="nav sub" href="algo-random.html"><b></b>Random</a><a class="nav sub" href="algo-greedy.html"><b></b>Greedy</a><a class="nav sub" href="algo-heuristic.html"><b></b>Heuristic search</a><a class="nav sub" href="algo-alphabeta.html"><b></b>Alpha-beta</a><a class="nav on sub" href="algo-evaluation.html"><b></b>Evaluation terms</a><a class="nav sub" href="algo-neural.html"><b></b>Neural eval</a><a class="nav sub" href="algo-brains.html"><b></b>Species brains</a><a class="nav sub" href="algo-swarm.html"><b></b>Swarm policy</a><div class="grp">Lab</div><a class="nav" href="research.html"><b>⚗</b>Research</a><a class="nav" href="ideas.html"><b>✦</b>Ideas</a></aside>
+<div class="page"><div class="hero"><div class="in"><h1>Evaluation: pawn structure and mobility</h1><p class="lead">Same search as the alpha-beta engine, but a better idea of what a &#x27;good position&#x27; looks like at the leaves.</p></div></div>
 <main><a class="back" href="algorithms.html">&larr; All algorithms</a>
 <div class="panel"><svg viewBox="0 0 760 150" class="dg"><rect x="10" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#f5a300" stroke-width="2"/><text x="70" y="57" text-anchor="middle" class="dt">Position at</text><text x="70" y="75" text-anchor="middle" class="dt">the leaf of</text><text x="70" y="93" text-anchor="middle" class="dt">the search</text><path d="M135 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="165" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#f5a300" stroke-width="2"/><text x="225" y="75" text-anchor="middle" class="dt">Material</text><path d="M290 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="320" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#f5a300" stroke-width="2"/><text x="380" y="48" text-anchor="middle" class="dt">+ pawn</text><text x="380" y="66" text-anchor="middle" class="dt">structure</text><text x="380" y="84" text-anchor="middle" class="dt">(support,</text><text x="380" y="102" text-anchor="middle" class="dt">phalanx,</text><path d="M444 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="474" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#f5a300" stroke-width="2"/><text x="535" y="66" text-anchor="middle" class="dt">+ piece</text><text x="535" y="84" text-anchor="middle" class="dt">mobility</text><path d="M599 75 h24 m-7 -6 l7 6 l-7 6" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="629" y="30" width="121" height="90" rx="10" fill="#f1f5f9" stroke="#f5a300" stroke-width="2"/><text x="690" y="75" text-anchor="middle" class="dt">One number</text></svg></div>
 <h2>How it works</h2><ol class="steps"><li><b>Base evaluation.</b> Material (pawn 1, minor 3, rook 5, queen 9) + a small centralisation bonus for knights/bishops + a pawn-advance bonus that grows steeply near promotion.</li><li><b>Pawn structure (the `s` bots).</b> Pawn support: a pawn defended by a friend is worth more. Phalanx: pawns side by side. Passed pawns: nothing in front. Measured +798 Elo in army games (32-0 over the base evaluation), neutral in real chess.</li><li><b>Mobility (engine2).</b> Knights, bishops and rooks get a bonus per square they can reach. Queen mobility is deliberately off: queens that maximise mobility roam into pawn swarms (they kept 23-27% of the army vs 55-70% without).</li><li><b>Search extras (engine2).</b> Root PVS, null-move pruning, futility pruning, history ordering and log-LMR on top. About +70 Elo at equal time (+150 at equal nodes) in 8x8 chess.</li></ol>
 <h2>In code</h2><pre class="code">score = material + 8*defended_pawns + 4*phalanx_pairs + passed_bonus
       + 4*knight_squares + 4*bishop_squares + 2*rook_squares</pre>
 <h2>Watch it play</h2><div class="split"><video controls playsinline preload="metadata" src="videos/algo_evaluation.mp4"></video><div><p class="small">100 pawns vs 10 queens, same seed for every algorithm.</p><p>Same search with pawn-structure and mobility terms (engine2-d6). Pawns stay supported and queens keep their distance in the first 56 moves (100 vs 10), then the fight opens: by move 297 only 27 pawns are left against 10 queens - the queens are making real captures. This one game is a single seed, but it shows how a different evaluation changes the game shape.</p></div></div>
+<h2>The maths</h2><div class="maths">
+<h3>Measuring strength: the Elo model</h3>
+<p>Every number on the leaderboard comes from the logistic Elo model. If bot A has rating \(R_A\) and B has \(R_B\), the expected score of A (win = 1, draw = ½) is</p>
+\[ \mathbb{E}[S_A]=\frac{1}{1+10^{-(R_A-R_B)/400}} ,\qquad R_A-R_B = 400\log_{10}\frac{p}{1-p},\; p=\hat{\mathbb E}[S_A]. \]
+<p>The army scale is anchored at <b>random = 0</b>. Ratings are the maximum-likelihood fit to all pairwise results, with a bootstrap standard deviation (the "±").
+Every pairing is played in <i>both colours</i> as a pair, because the side with 100 pawns and the side with 10 queens are not symmetric; the pair
+score cancels the role advantage. Sequential tests stop when \(|\widehat{\Delta R}|>z\cdot \mathrm{se}\) (or when \(\mathrm{se}\) is below a target).
+Stopping early biases the estimate upward, so winners are confirmed with a stricter \(z\) on fresh seeds.</p>
+
+<h3>The static evaluation</h3>
+<p>The C engine scores a position from white's side as a sum over pieces, in centipawns. For a piece \(p\) at \((x,y)\) with progress \(q=\text{rank advanced}/(H-1)\in[0,1]\):</p>
+\[ E(s)=\sum_{p}\operatorname{sgn}(p)\Big[V_{p}+\underbrace{c_{\text{lin}}\,q+c_{\text{cub}}\,q^{3}}_{\text{pawn advance}}+\underbrace{\kappa\,\big(1-\min(1,\,\delta_x^2+\delta_y^2)\big)}_{\text{N, B centre}}+\underbrace{\mu_{t}\,\text{mob}(p)}_{\text{mobility}}\Big]+E_{\text{pawns}}+E_{\text{pair}} \]
+<p>with \(V=(100,300,300,500,900)\), \(\delta_x=(x-\tfrac{W-1}{2})/\tfrac W2\), \(\delta_y\) likewise, \(\kappa=18\), \(c_{\text{lin}}=10\), \(c_{\text{cub}}=90\) (the cubic term makes a pawn near promotion worth almost a knight).</p>
+<h3>Pawn-structure terms</h3>
+<ul>
+<li><b>Support</b>: \(+\sigma\) if a friendly pawn stands diagonally behind (it is defended).</li>
+<li><b>Phalanx</b>: \(+\phi\) if a friendly pawn stands beside it.</li>
+<li><b>Passed pawn</b>: no enemy pawn or piece ahead on its file or the two adjacent files; bonus \(\pi\,\dfrac{\text{prog}^{2}}{(H-1)^{2}}\), computed in the same pass over the board (it was folded into the main loop after a separate pass cost 40% more time per evaluation).</li>
+<li><b>Bishop pair</b>: \(+\beta\) for two or more bishops.</li>
+</ul>
+<h3>Mobility</h3>
+<p>\(\text{mob}(p)=|\{\text{squares } p \text{ can move to or capture on}\}|\), weighted by piece type. It is the classic strong term in chess (+124 Elo at equal nodes in our test) but
+<b>hurts in army battles</b> (−89 to −255 Elo): a queen that maximises mobility roams into the pawn swarm and is traded for pawns.</p>
+<h3>Search-side presets (the "v2" family)</h3>
+<table><thead><tr><th>preset</th><th>settings</th><th>measured</th></tr></thead><tbody>
+<tr><td><code>engine2</code> (army)</td><td>root PVS, null move, futility 150, log-LMR; no mobility</td><td>+55 ± 16 Elo at equal time, 304 games</td></tr>
+<tr><td>chess preset</td><td>engine2 + mobility N/B/R, history, support 12, phalanx 6, passed 60</td><td>+70 ± 30 Elo at equal time (+118 equal nodes)</td></tr>
+</tbody></table>
+<h3>How a change is tested</h3>
+<p>A configuration \(\mathcal A\) is compared with a baseline \(\mathcal B\) using colour-swapped pairs on a <i>fair</i> army suite (matchups where equal engines win 25-75%
+and a 4× node handicap is detectable). Let \(w,d,l\) be pair outcomes; the score \(\hat p=\tfrac{w+d/2}{w+d+l}\), the Elo difference \(\widehat{\Delta R}=400\log_{10}\tfrac{\hat p}{1-\hat p}\),
+and by the delta method</p>
+\[ \operatorname{se}(\widehat{\Delta R})=\frac{400}{\ln 10}\cdot\frac{\sqrt{\hat p(1-\hat p)/n}}{\hat p(1-\hat p)} . \]
+<p>Candidate matchups are ranked by <b>information per CPU-second</b>, \(z^2/s\), where \(z\) is the separation of a 4× node handicap and \(s\) the seconds per game. This is the sense in which we pick
+"the matchups that reduce the std the most".</p>
+<h3>Equal nodes is not equal time</h3>
+<p>A richer evaluation costs more per node. The pawn-structure terms win +70 ± 31 Elo at equal nodes but only +10 ± 17 at equal time: always re-test with a time-matched budget factor.</p>
+</div>
 <h2>Strengths and limits</h2><div class="grid2"><div class="panel"><h4>Good at</h4><ul><li>The big lever for pawn armies: defended pawns survive, so the army keeps material</li><li>Stays cheap: evaluation runs only at leaves</li></ul></div><div class="panel"><h4>Weak at</h4><ul><li>Hand-tuned numbers: they fit the matchups they were tested on</li><li>Gains in army games do not always transfer to real chess</li></ul></div></div>
 <h2>Bots using it</h2><div class="wrap"><table><thead><tr><th>Bot</th><th>Army Elo</th><th>Chess Elo</th><th>ms/move</th></tr></thead><tbody><tr><td><b>engine-d6s</b></td><td>+1356</td><td>1596</td><td>–</td></tr><tr><td><b>engine-d10s</b></td><td>not rated yet</td><td>1837</td><td>–</td></tr><tr><td><b>engine2-d6</b></td><td>+1189</td><td>1464</td><td>–</td></tr><tr><td><b>engine2-d10</b></td><td>not rated yet</td><td>1281</td><td>–</td></tr></tbody></table></div>
-</main>
-<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});</script></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer></div>
 </body></html>
