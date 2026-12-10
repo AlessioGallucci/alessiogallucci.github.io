@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status · Sky Chess Battles</title>
+<style>
+:root{--bg:#fff;--soft:#f7f8fa;--ink:#202124;--mute:#5f6368;--line:#dadce0;--accent:#1a8cff;--accent-d:#0b6fd6;--gold:#f5b800;--silver:#9aa0a6;--bronze:#c77d3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent-d)}code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:.88em}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 20px;height:56px;overflow-x:auto}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-right:18px;white-space:nowrap;color:var(--ink)}.brand i{font-style:normal;color:var(--accent)}
+.top a{text-decoration:none;color:var(--mute);padding:0 12px;height:56px;display:flex;align-items:center;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.top a:hover{color:var(--ink);background:var(--soft)}.top a.on{color:var(--accent-d);border-bottom-color:var(--accent)}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}.hero .in{max-width:1120px;margin:auto;padding:34px 20px 26px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,36px);letter-spacing:-.6px}.hero p{margin:0;color:var(--mute);max-width:760px;font-size:16px}
+main{max-width:1120px;margin:auto;padding:26px 20px 80px}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.2px}h3{font-size:16px;margin:26px 0 10px;display:flex;align-items:center}h4{margin:0 0 8px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.small{color:var(--mute);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:0 0 6px}
+.tile,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:8px}.tile{padding:16px 18px}
+.tv{font-size:30px;font-weight:800;letter-spacing:-.5px}.tl{color:var(--mute);font-size:13px;margin-top:2px}.tl b{color:var(--ink)}
+.panel{padding:16px 18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+#q{flex:1;min-width:200px;max-width:340px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;background:var(--soft)}#q:focus{outline:2px solid var(--accent);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:5px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px}
+.chip:hover{background:var(--soft)}.chip.on{background:#e8f3ff;border-color:var(--accent);color:var(--accent-d);font-weight:600}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-weight:600}th[data-sort]{cursor:pointer}th[data-sort]:hover{color:var(--accent-d)}
+tbody tr:hover{background:#f3f8ff}td.num{font-variant-numeric:tabular-nums}.rank{width:56px;font-weight:700;color:var(--mute)}
+.medal{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
+.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--soft)}
+.meter{display:inline-block;vertical-align:middle;width:90px;height:6px;border-radius:3px;background:#e8eaed;margin-left:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mute);margin:0 0 14px}
+svg{width:100%;height:auto}.bl{fill:#3c4043;font-size:13px}.bv{fill:var(--mute);font-size:12px}.err{stroke:#202124;stroke-opacity:.55;stroke-width:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.card{padding:14px 16px;transition:box-shadow .15s}.card:hover{box-shadow:0 2px 10px #0000001a}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ct span{color:var(--mute);font-size:12.5px}.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#3c4043}
+a.card{display:block;text-decoration:none;color:var(--ink)}a.card:hover{border-color:var(--accent)}a.card p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
+.md{max-width:860px}.md h2{margin-top:30px}.md{max-width:none}.md table{margin:12px 0;width:100%}.md th,.md td{white-space:normal;vertical-align:top}.md img{max-width:100%;border-radius:8px;border:1px solid var(--line)}.md pre,pre.code{background:var(--soft);padding:14px;border-radius:8px;overflow:auto;border:1px solid var(--line);font-size:13.5px}
+.md th,.md td{border:1px solid var(--line)}
+video{width:min(100%,380px);border:1px solid var(--line);border-radius:12px;display:block;background:#000}
+.lead{font-size:17px;color:var(--mute);max-width:760px;margin:0}.steps{padding-left:22px}.steps li{margin:8px 0}
+.dg{max-width:760px;margin:auto;display:block}.dt{fill:#202124;font-size:14px}
+.split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:240px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.shots img{width:100%;border-radius:8px;border:1px solid var(--line)}.shots figure{margin:0}
+.back{display:inline-block;margin-bottom:14px;font-size:13.5px}
+footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-top:1px solid var(--line)}
+</style>
+</head><body>
+<div class="top"><span class="brand">Sky<i>Chess</i> Battles</span><a href="index.html">Overview</a><a href="status.html" class=on>Status</a><a href="leaderboard.html">Leaderboard</a><a href="charts.html">Charts</a><a href="algorithms.html">Algorithms</a><a href="research.html">Research</a><a href="ideas.html">Ideas</a><a href="videos.html">Videos</a></div>
+<div class="hero"><div class="in"><h1>Status</h1><p>Control panel: what is running, what is done, what is next.</p></div></div>
+<main><p class="small">Built 2026-12-10 from the code repository. This is the control panel: what is running, what is done, what is next.</p><div class="tiles"><div class="tile"><div class="tv">33</div><div class="tl">bots</div></div><div class="tile"><div class="tv">25</div><div class="tl">with army Elo</div></div><div class="tile"><div class="tv">8</div><div class="tl">waiting for an army rating</div></div><div class="tile"><div class="tv">23</div><div class="tl">with chess Elo</div></div><div class="tile"><div class="tv">10</div><div class="tl">without chess Elo</div></div></div><div class="md"><h2>Running now</h2>
+<ul>
+<li><strong>Elo tournament for the 6 newest bots</strong> (<code>engine-d10</code>, <code>engine-d6s</code>, <code>engine-d10s</code>, <code>engine2-d6</code>, <code>engine2-d10</code>, <code>brain-evolved</code>): rated one bot at a time, saved after each. Until then those rows say "not rated yet".</li>
+<li><strong>Formation A/B</strong> (rows / wedge / stagger, 100 pawns vs 10 queens, <code>engine-d4</code>, 12 seeds): see Ideas.</li>
+</ul>
+<h2>Done recently</h2>
+<ul>
+<li>Eight algorithm tutorial pages with a video each, screenshot gallery, swarm family.</li>
+<li>Starting formations: <code>--formation rows|wedge|stagger</code>.</li>
+<li>Per-bot checkpointing and progress output for the Elo tournament.</li>
+</ul>
+<h2>Next up</h2>
+<ul>
+<li>Publish the formation A/B and a formation video.</li>
+<li>Army-Elo for the formations with the engine bots (is the wedge worth +Elo?).</li>
+<li>Chess-Elo (vs Fairy-Stockfish) for the swarm and engine2 bots.</li>
+<li>Strengthen the engine for army play beyond pawn structure (see Engine research).</li>
+</ul></div><h2>Waiting for a rating</h2><p>chess-d12, chess-d10, engine-d10, engine-d10s, engine-d6s, engine2-d6, engine2-d10, brain-evolved</p><h2>Latest changes</h2><div class="wrap"><table><tbody><tr><td class="small">2026-12-10</td><td>Status page, formation sheet + A/B scripts, stagger = checker front on solid block</td></tr><tr><td class="small">2026-12-10</td><td>Merge remote-tracking branch &#x27;origin/main&#x27;</td></tr><tr><td class="small">2026-12-10</td><td>Dashboard: fix wide tables; rule to publish the dashboard without asking</td></tr><tr><td class="small">2026-12-10</td><td>Merge remote-tracking branch &#x27;origin/main&#x27;</td></tr><tr><td class="small">2026-12-10</td><td>Add make_algo_videos script; interim grounding and timing data</td></tr><tr><td class="small">2026-12-10</td><td>Formations (rows/wedge/stagger), per-bot Elo checkpointing + progress, publish_site.sh</td></tr><tr><td class="small">2026-12-10</td><td>Dashboard: light Kaggle-style redesign, flat nav, searchable leaderboard with medals, self-contained pages</td></tr><tr><td class="small">2026-12-10</td><td>Roster: chess-preset bots chess-d10/chess-d12; ground_sf feeds the table&#x27;s chess column; add 2100/2500 anchors</td></tr><tr><td class="small">2026-12-09</td><td>Site: swarm family</td></tr><tr><td class="small">2026-12-09</td><td>Merge remote-tracking branch &#x27;origin/main&#x27;</td></tr><tr><td class="small">2026-12-09</td><td>Chess grounding against Stockfish/Fairy-Stockfish: scripts/ground_sf.py and the WASM Stockfish wrapper</td></tr><tr><td class="small">2026-12-09</td><td>names: engine2 chess Elo (measured vs engine-d6)</td></tr></tbody></table></div></main>
+<footer>Generated by <code>scripts/build_site.py</code> from <code>results/</code></footer>
+</body></html>
