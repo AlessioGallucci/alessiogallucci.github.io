@@ -222,6 +222,40 @@ weight that is wrong, any mobility term pulls the engine away from contact and i
 <p>Reading: <strong>v2 sits on a plateau</strong> for every weight it already has: nothing moves it outside noise, and the one apparent winner was a
 1.6-sigma fluke that vanished with 3x the games. Texel-style tuning of these same terms would not pay. The only untried structural lever is
 real piece-square tables (new engine code and a table to own for good); given the flat sweep I would not build it without a new reason.</p>
+<h3>Adaptive budget: the first real gain since v2 (2026-12-11)</h3>
+<p>Idea: army games start with ~110 pieces (every search is starved by the node cap) but thin out fast, and a thin board is cheap to search.
+So once <strong>N or fewer pieces remain, search <code>adapt_depth</code> plies deeper with 4x the nodes</strong>. It is two Python-side knobs
+(<code>adapt_pieces</code>, <code>adapt_depth</code>, read in <code>sim.choose</code>; the C engine is untouched).</p>
+<p><code>match.py "e2:..." "ad:...,adapt_pieces=P,adapt_depth=D" --balanced</code>, depth 6 / 20k nodes, fair suite, equal nodes:</p>
+<table>
+<thead>
+<tr>
+<th>adaptive rule</th>
+<th>Elo vs v2</th>
+<th>ms/move (cand vs v2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;= 40 pieces, +2 plies</td>
+<td><strong>+122 ± 23</strong></td>
+<td>24 vs 18</td>
+</tr>
+<tr>
+<td>&lt;= 25 pieces, +4 plies</td>
+<td><strong>+134 ± 22</strong></td>
+<td>19 vs 17</td>
+</tr>
+<tr>
+<td>&lt;= 60 pieces, +2 plies</td>
+<td><strong>+124 ± 22</strong></td>
+<td>20 vs 18</td>
+</tr>
+</tbody>
+</table>
+<p>Confirmation at <strong>equal time</strong> (base given 1.15x the nodes, 304 games): <strong>+120 ± 17 Elo</strong> (16.0 vs 15.7 ms/move). All three variants agree,
+so it is the idea and not a lucky setting. This is shipped as the roster bot <code>engine3-d6</code> (<code>ENGINE3_ENG</code> = v2 + <code>adapt_pieces=25, adapt_depth=4</code>);
+v2 is untouched so existing ratings stay valid. Caveat: in the 100-pawns-v-10-queens Elo table <code>engine3-d6</code> rates +1195 vs v2 +1194, i.e. no visible gain, because that matchup is decided by the imbalance rather than search (known: the table saturates); the gain is real on the fair mixed-army suite. Lesson: the earlier "plateau" was a plateau of the <em>weights</em>; the leak was the <em>budget</em>.</p>
 <h2>Why these changes (what strong engines do)</h2>
 <p>Standard handcrafted-engine recipe, per the <a href="https://www.chessprogramming.org/Evaluation">Chess Programming Wiki</a>: material +
 piece-square tables + mobility + pawn structure, tuned automatically (Texel / PeSTO-style, see
