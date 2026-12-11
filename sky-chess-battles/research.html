@@ -256,6 +256,13 @@ So once <strong>N or fewer pieces remain, search <code>adapt_depth</code> plies 
 <p>Confirmation at <strong>equal time</strong> (base given 1.15x the nodes, 304 games): <strong>+120 ± 17 Elo</strong> (16.0 vs 15.7 ms/move). All three variants agree,
 so it is the idea and not a lucky setting. This is shipped as the roster bot <code>engine3-d6</code> (<code>ENGINE3_ENG</code> = v2 + <code>adapt_pieces=25, adapt_depth=4</code>);
 v2 is untouched so existing ratings stay valid. Caveat: in the 100-pawns-v-10-queens Elo table <code>engine3-d6</code> rates +1195 vs v2 +1194, i.e. no visible gain, because that matchup is decided by the imbalance rather than search (known: the table saturates); the gain is real on the fair mixed-army suite. Lesson: the earlier "plateau" was a plateau of the <em>weights</em>; the leak was the <em>budget</em>.</p>
+<h3>Second adaptive tier: engine v4 (2026-12-11)</h3>
+<p>The same leak, one level thinner: v3 stops at 25 pieces (+4 plies, 4x nodes). Endgames with 12 or fewer pieces are almost free to search, so
+<code>adapt2_pieces=12, adapt2_depth=8, adapt2_nodes=8</code> replaces the first tier there (Python-side knobs in <code>sim.choose</code>, the C engine is untouched).</p>
+<p><code>match.py &lt;v3&gt; &lt;v4&gt; --balanced --z 100 --target-se 14 --seed0 9100</code> (fresh seeds, depth 6 / 20k nodes, fair suite, 160 colour-swapped pairs):
+<strong>+28 ± 14 Elo</strong> over v3 at equal time (13.7 vs 13.8 ms/move). A first, shorter run on the default seeds read +41 ± 24 over 112 games (not decisive on its own: the
+early-stopped figure is the inflated one). Shipped as <code>engine4-d6</code> (<code>ENGINE4_ENG</code>); v2 and v3 are untouched so their ratings stay valid.
+Small but real, and cheaper than anything in the weights: the budget, not the evaluation, is where the remaining Elo is.</p>
 <h2>Why these changes (what strong engines do)</h2>
 <p>Standard handcrafted-engine recipe, per the <a href="https://www.chessprogramming.org/Evaluation">Chess Programming Wiki</a>: material +
 piece-square tables + mobility + pawn structure, tuned automatically (Texel / PeSTO-style, see
