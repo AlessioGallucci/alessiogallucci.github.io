@@ -187,6 +187,41 @@ mobility was already known to be harmful (queens roam into pawn swarms). The paw
 double the time, so v2 stays as it is. (2) Even a <em>one-centipawn-per-square</em> mobility term loses 167 Elo in army fights: it is not the
 weight that is wrong, any mobility term pulls the engine away from contact and in these games trades decide. Mobility stays off for army play
 (it still wins in real chess). Next lever to try: piece-square tables / Texel tuning of the existing weights.</p>
+<h3>Single-knob sweep of the existing weights (2026-12-11)</h3>
+<p>Each candidate = v2 with ONE weight changed, 48 pairs (96 games) on the fair suite, equal nodes:</p>
+<table>
+<thead>
+<tr>
+<th>change</th>
+<th>Elo vs v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>centre bonus 18 -&gt; 0</td>
+<td>-25 ± 26</td>
+</tr>
+<tr>
+<td>centre 18 -&gt; 40</td>
+<td>+40 ± 25 (looked best, so re-run with 304 games: <strong>+3 ± 14</strong>, nothing)</td>
+</tr>
+<tr>
+<td>pawn advance (cubic) 90 -&gt; 40 / 200</td>
+<td>+22 ± 27 / -33 ± 31</td>
+</tr>
+<tr>
+<td>pawn advance (linear) 10 -&gt; 0 / 30</td>
+<td>+11 ± 28 / +14 ± 26</td>
+</tr>
+<tr>
+<td>bishop pair 0 -&gt; +30 / -30</td>
+<td>-22 ± 28 / -7 ± 24</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: <strong>v2 sits on a plateau</strong> for every weight it already has: nothing moves it outside noise, and the one apparent winner was a
+1.6-sigma fluke that vanished with 3x the games. Texel-style tuning of these same terms would not pay. The only untried structural lever is
+real piece-square tables (new engine code and a table to own for good); given the flat sweep I would not build it without a new reason.</p>
 <h2>Why these changes (what strong engines do)</h2>
 <p>Standard handcrafted-engine recipe, per the <a href="https://www.chessprogramming.org/Evaluation">Chess Programming Wiki</a>: material +
 piece-square tables + mobility + pawn structure, tuned automatically (Texel / PeSTO-style, see
