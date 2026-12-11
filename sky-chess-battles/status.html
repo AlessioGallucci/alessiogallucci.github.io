@@ -82,10 +82,8 @@ footer{text-align:center;color:var(--mute);padding:26px;font-size:12.5px;border-
 <h2>Done recently</h2>
 <ul>
 <li><strong>Fair-army Elo</strong> (<code>scripts/balanced_elo.py</code>, 13 bots x six balanced mixed-army matchups, both roles): ranks by playing skill, unlike the 100P v 10Q table. engine3 +1386, engine4 +1376, engine2 +1315, engine-d6s +1243, engine-d6 +1212, engine-d4 +1156, smart-8/80 +957, tactical-8/80 +874, brain-evolved +816, swarm-es2 +792 (it is #1 on the classic table, #10 here: it was trained on that one matchup), nn-v3-d4 +746, greedy +667. engine3 and engine4 are not separable by round-robin; head-to-head engine4 is +28 +- 14.</li>
-<li><strong>Engine v4</strong> (<code>engine4-d6</code>): a second adaptive tier (12 or fewer pieces: +8 plies, 8x nodes), +28 +- 14 over v3 at equal time (320 games).</li>
-<li><strong>Shrinking board</strong> (<code>--shrink-after</code>, <code>--shrink-on-stall</code>, <code>--shrink-every</code>): border squares are blocked first, the playable area stays connected, the square in front of a pawn is spared. It forces contact but rarely annihilates and shifts who wins with the start ply, so it is for videos only, never for strength tests.</li>
 <li>
-<p>New video: 200 pawns v 30 bishops with the shrinking board (Videos page).</p>
+<p><strong>Engine v4</strong> (<code>engine4-d6</code>): a second adaptive tier (12 or fewer pieces: +8 plies, 8x nodes), +28 +- 14 over v3 at equal time (320 games).</p>
 </li>
 <li>
 <p><strong>Engine v3 (adaptive search budget): +120 Elo over v2 at equal time</strong>, the first real engine gain since v2. New bot <code>engine3-d6</code> (army Elo table: +1195, same as v2 +1194 - the 100-pawns-v-10-queens table is decided by the imbalance, so the gain only shows on the fair mixed-army suite).</p>
