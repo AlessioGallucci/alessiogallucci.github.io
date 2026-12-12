@@ -1,28 +1,10 @@
-# main links links
+# Top navigation links
 main:
-  # - title: "Publications"
-  #   url: /publications/
+  - title: "Sky Chess Battles"
+    url: /sky-chess-battles/
 
-  # - title: "Talks"
-  #   url: /talks/    
-
-  # - title: "Teaching"
-  #   url: /teaching/    
-    
-  # - title: "Portfolio"
-  #   url: /portfolio/
-        
-  # - title: "Blog Posts"
-  #   url: /year-archive/
-    
-  # - title: "CV"
-  #   url: /cv/
-    
   - title: "Projects"
     url: /projects/
 
   - title: "Education"
     url: /education/
-    
-  # - title: "Guide"
-  #   url: /markdown/

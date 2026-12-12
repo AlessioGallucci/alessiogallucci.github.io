@@ -13,7 +13,8 @@ A list of my side projects. More will appear here as they get a public page.
 
 Armies of any mix (100 pawns vs 10 queens, rooks and knights vs queens, ...) playing each other on a tall 10x20 board, win by eating everything. Custom game rules, a C alpha-beta engine, Elo tournaments against real chess engines, and an arcade-style vertical video generator.
 
-- [Dashboard: Elo table, algorithms, research](/sky-chess-battles/)
+- [Dashboard: Elo table, algorithms, research, top videos](/sky-chess-battles/)
+- [Source code on GitHub](https://github.com/AlessioGallucci/sky-chess-battles)
 
 ## Crazyhouse
 
