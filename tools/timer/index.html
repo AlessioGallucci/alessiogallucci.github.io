@@ -1,67 +1,32 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project timer · Alessio Gallucci</title>
-<meta name="color-scheme" content="light dark">
-<style>
-:root{--bg:#fff;--soft:#f6f7f9;--ink:#1f2328;--mute:#5f6670;--line:#d8dce1;--accent:#1a73e8;--on:#fff;--run:#e6f4ea;--good:#188038;--bad:#c5221f}
-@media(prefers-color-scheme:dark){:root{--bg:#14171a;--soft:#1d2125;--ink:#e8eaed;--mute:#9aa0a6;--line:#2f3439;--accent:#6aa9ff;--on:#0b1220;--run:#17301f;--good:#81c995;--bad:#f28b82}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-a.back{color:var(--mute);text-decoration:none;font-size:14px}a.back:hover{color:var(--accent)}
-h1{margin:10px 0 4px;font-size:30px;letter-spacing:-.5px}
-p.lead{margin:0 0 24px;color:var(--mute)}
-kbd{font:600 12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--ink)}
-.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
-input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#name{flex:1 1 200px}#secs{width:84px}
-button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px}
-button:hover{border-color:var(--accent)}
-button.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}
-button.chip{padding:5px 11px;min-height:0;font-weight:500;border-radius:999px}
-button[aria-pressed=true],button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.mute{color:var(--mute);font-size:14px}
-.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}
-.sounds button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;font-weight:500;font-size:13px}
-.sounds button span{font-size:22px;line-height:1}
-.total{margin:18px 2px 10px;color:var(--mute)}.total b{color:var(--ink);font-variant-numeric:tabular-nums}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-li.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-li.p.run{background:var(--run);border-color:var(--accent)}
-.n{font-weight:650;overflow-wrap:anywhere}
-.t{font:600 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
-.score{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums;font-weight:650}
-.score .g{color:var(--good)}.score .b{color:var(--bad)}
-.next{justify-self:end;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.next b{color:var(--ink)}
-.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:var(--bad);color:var(--bad)}
-.empty{color:var(--mute);padding:18px 2px}
-</style></head><body><main>
-<a class="back" href="/tools/">← Tools</a>
-<h1>Project timer</h1>
-<p class="lead">One stopwatch per project; only one runs at a time. Saved in this browser only.<br>
-<kbd>Enter</kbd> pause / resume · <kbd>↑</kbd> success · <kbd>↓</kbd> failure (each restarts the interval countdown)</p>
+---
+layout: single
+permalink: /tools/timer/
+title: "Project timer"
+excerpt: "A stopwatch per project with success / failure counters, an interval bell and live rates."
+author_profile: false
+---
 
-<form class="panel row" id="add" autocomplete="off">
+<div id="pt">
+<p class="pt-lead">One stopwatch per project; only one runs at a time. Saved in this browser only.<br>
+<kbd>Enter</kbd> pause / resume &nbsp;·&nbsp; <kbd>↑</kbd> success &nbsp;·&nbsp; <kbd>↓</kbd> failure &nbsp;(each restarts the interval countdown)</p>
+
+<form class="pt-card pt-row" id="add" autocomplete="off">
   <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
-  <button class="pri" type="submit">Add</button>
+  <button class="btn btn--info" type="submit">Add</button>
 </form>
 
-<div class="panel">
-  <div class="row">
-    <label class="row" style="gap:8px"><input type="checkbox" id="beepOn"> <b>Ring every</b></label>
+<div class="pt-card">
+  <div class="pt-row">
+    <label class="pt-row"><input type="checkbox" id="beepOn"> <b>Ring every</b></label>
     <input type="number" id="secs" min="1" max="3600" step="1" value="60" inputmode="numeric" aria-label="Seconds between sounds">
-    <span class="mute">seconds while a timer runs</span>
+    <span class="pt-mute">seconds while a timer runs</span>
   </div>
-  <div class="row" style="margin-top:10px" id="presets" role="group" aria-label="Quick intervals">
-    <button class="chip" data-s="10">10 s</button><button class="chip" data-s="30">30 s</button>
-    <button class="chip" data-s="60">1 min</button><button class="chip" data-s="300">5 min</button>
-    <button class="chip" data-s="900">15 min</button>
+  <div class="pt-row pt-gap" id="presets" role="group" aria-label="Quick intervals">
+    <button type="button" class="pt-chip" data-s="10">10 s</button><button type="button" class="pt-chip" data-s="30">30 s</button>
+    <button type="button" class="pt-chip" data-s="60">1 min</button><button type="button" class="pt-chip" data-s="300">5 min</button>
+    <button type="button" class="pt-chip" data-s="900">15 min</button>
   </div>
-  <div class="sounds" id="sounds" role="radiogroup" aria-label="Sound">
+  <div class="pt-sounds" id="sounds" role="radiogroup" aria-label="Sound">
     <button type="button" role="radio" data-k="bowl"><span>🪘</span>Singing bowl</button>
     <button type="button" role="radio" data-k="bell"><span>🔔</span>Temple bell</button>
     <button type="button" role="radio" data-k="chime"><span>🎐</span>Chime</button>
@@ -69,13 +34,69 @@ button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:v
     <button type="button" role="radio" data-k="wood"><span>🪵</span>Wood block</button>
     <button type="button" role="radio" data-k="beep"><span>📣</span>Beep</button>
   </div>
-  <p class="mute" style="margin:8px 0 0">Click a sound to choose it and hear it.</p>
+  <p class="pt-mute pt-small">Click a sound to choose it and hear it.</p>
 </div>
 
-<p class="total">Total tracked: <b id="total">0:00:00</b></p>
-<ul id="list" aria-live="off"></ul>
-<p class="empty" id="empty">No projects yet — add one above, then press Start.</p>
-<noscript><p class="empty">This tool needs JavaScript.</p></noscript>
+<p class="pt-total">Total tracked: <b id="total">0:00:00</b></p>
+<ul class="pt-list" id="list"></ul>
+<p class="pt-empty" id="empty">No projects yet — add one above, then press Start.</p>
+
+<div class="pt-card" id="stats">
+  <h3 id="statsTitle">Live rates</h3>
+  <div class="pt-tiles">
+    <div><span class="pt-tile-v pt-good" id="sOk">–</span><span class="pt-mute">successes / min</span></div>
+    <div><span class="pt-tile-v pt-bad" id="sKo">–</span><span class="pt-mute">failures / min</span></div>
+    <div><span class="pt-tile-v" id="sAll">–</span><span class="pt-mute">resets / min (▲+▼)</span></div>
+    <div><span class="pt-tile-v" id="sPct">–</span><span class="pt-mute">success share</span></div>
+    <div><span class="pt-tile-v" id="sAvg">–</span><span class="pt-mute">avg time / iteration</span></div>
+  </div>
+  <svg id="chart" viewBox="0 0 600 190" role="img" aria-label="Live chart of resets, successes and failures per minute over the last 5 minutes"></svg>
+  <p class="pt-legend"><span class="pt-key" style="background:#7a8288"></span>all resets <span class="pt-key" style="background:#62c462"></span>successes <span class="pt-key" style="background:#ee5f5b"></span>failures
+    <span class="pt-mute"> — per minute, trailing 60 s, last 5 min</span></p>
+</div>
+<noscript><p class="pt-empty">This tool needs JavaScript.</p></noscript>
+</div>
+
+<style>
+#pt{--ink:#494e52;--mute:#7a8288;--line:#e6e8ea;--soft:#f6f7f8;--info:#52adc8;--good:#62c462;--bad:#ee5f5b}
+#pt .pt-lead{color:var(--mute)}
+#pt kbd{font:600 .75em Monaco,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--soft);color:var(--ink)}
+#pt .pt-card{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.9em 1em;margin-bottom:1em}
+#pt .pt-row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+#pt .pt-gap{margin-top:.7em}
+#pt .pt-mute{color:var(--mute)}#pt .pt-small{font-size:.8em;margin:.6em 0 0}
+#pt input[type=text],#pt input[type=number]{font:inherit;color:var(--ink);background:#fff;border:1px solid #d6d9dc;border-radius:4px;padding:.45em .65em;min-width:0}
+#pt #name{flex:1 1 14em}#pt #secs{width:5.5em}
+#pt input:focus-visible,#pt button:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+#pt .btn{margin:0}
+#pt .pt-chip{font:inherit;font-size:.8em;cursor:pointer;color:var(--ink);background:#fff;border:1px solid #d6d9dc;border-radius:999px;padding:.2em .8em}
+#pt .pt-chip[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+#pt .pt-sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:.5em;margin-top:.8em}
+#pt .pt-sounds button{display:flex;flex-direction:column;align-items:center;gap:.1em;cursor:pointer;font:inherit;font-size:.8em;color:var(--ink);background:#fff;border:1px solid #d6d9dc;border-radius:4px;padding:.5em .3em}
+#pt .pt-sounds button span{font-size:1.7em;line-height:1}
+#pt .pt-sounds button[aria-checked=true]{background:var(--info);border-color:var(--info);color:#fff}
+#pt .pt-total{margin:1.2em 0 .5em;color:var(--mute)}#pt .pt-total b{color:var(--ink);font-variant-numeric:tabular-nums}
+#pt ul.pt-list{list-style:none;margin:0 0 1.2em;padding:0;display:grid;gap:.8em}
+#pt li.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3em 1em;align-items:center;border:1px solid var(--line);border-radius:4px;padding:.8em 1em;background:#fff}
+#pt li.p.run{border-color:var(--info);box-shadow:0 0 0 2px rgba(82,173,200,.25)}
+#pt .n{font-weight:700;overflow-wrap:anywhere}
+#pt .t{font:600 1.7em/1 Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
+#pt .score{display:flex;gap:1em;font-weight:700;font-variant-numeric:tabular-nums}
+#pt .score .g,#pt .pt-good{color:#3f9a3f}#pt .score .b,#pt .pt-bad{color:#d9423e}
+#pt .next{justify-self:end;color:var(--mute);font-size:.85em;font-variant-numeric:tabular-nums}
+#pt .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5em}
+#pt .acts .btn{padding:.35em .9em;font-size:.8em}
+#pt .pt-empty{color:var(--mute)}
+#pt h3{margin:0 0 .5em;font-size:1em}
+#pt .pt-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.6em;margin-bottom:.8em}
+#pt .pt-tiles>div{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:4px;padding:.5em .7em}
+#pt .pt-tile-v{font:600 1.5em/1.2 Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
+#pt .pt-tiles .pt-mute{font-size:.75em}
+#pt svg#chart{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;display:block}
+#pt .pt-legend{margin:.5em 0 0;font-size:.8em}
+#pt .pt-key{display:inline-block;width:.9em;height:.25em;border-radius:2px;margin:0 .3em 0 .8em;vertical-align:middle}
+#pt .pt-key:first-child{margin-left:0}
+</style>
 
 <script>
 (function(){
@@ -86,7 +107,7 @@ button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:v
   try{projects=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
   try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60;sound=b.sound||'bowl'}}catch(e){}
   try{lastId=localStorage.getItem(LK)}catch(e){}
-  projects.forEach(function(p){p.ok=p.ok||0;p.ko=p.ko||0});
+  projects.forEach(function(p){p.ok=p.ok||0;p.ko=p.ko||0;p.ev=p.ev||[]});
 
   function save(){try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){}}
   function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60,sound:sound}))}catch(e){}}
@@ -97,6 +118,7 @@ button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:v
   function start(p){projects.forEach(pause);p.since=Date.now();cycle[p.id]=Date.now();setLast(p.id)}
   function every(){var n=parseInt(secs.value,10);return(n>0?n:60)*1000}
   function running(){return projects.filter(function(p){return p.since})[0]}
+  function focusP(){return running()||projects.filter(function(x){return x.id===lastId})[0]||projects[0]}
 
   // ── Sounds (synthesised with Web Audio, no files) ───────────────────────────
   function ctx(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audio=audio||new AC();if(audio.state==='suspended')audio.resume();return audio}
@@ -129,11 +151,35 @@ button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:v
       sc.innerHTML='<span class="g">▲ <span data-ok></span></span><span class="b">▼ <span data-ko></span></span>';
       var nx=document.createElement('span');nx.className='next';
       var a=document.createElement('div');a.className='acts';
-      [[p.since?'Pause':'Start','toggle','pri'],['▲ Success','ok','good'],['▼ Failure','ko','bad'],['Reset','reset',''],['Delete','delete','']].forEach(function(x){
+      [[p.since?'Pause':'Start','toggle','btn btn--info'],['▲ Success','ok','btn btn--success'],['▼ Failure','ko','btn btn--danger'],['Reset','reset','btn'],['Delete','delete','btn']].forEach(function(x){
         var bt=document.createElement('button');bt.type='button';bt.className=x[2];bt.dataset.act=x[1];
         bt.textContent=x[0];bt.setAttribute('aria-label',x[0].replace(/[▲▼] /,'')+' '+p.name);a.appendChild(bt)});
       li.append(n,t,sc,nx,a);list.appendChild(li)});
-    empty.hidden=projects.length>0;tick(true)}
+    empty.hidden=projects.length>0;tick()}
+
+  // ── Live rates ──────────────────────────────────────────────────────────────
+  var W=600,H=190,L=34,R=8,T=8,B=20,SPAN=300000,WIN=60000,STEP=2000;
+  function f1(x){return x>=10?String(Math.round(x)):x.toFixed(1)}
+  function rateAt(ev,kind,t){var c=0;for(var i=ev.length-1;i>=0;i--){var e=ev[i];if(e[0]<=t-WIN)break;if(e[0]<=t&&(!kind||e[1]===kind))c++}return c}
+  function chart(p){
+    var svg=$('chart'),now=Date.now(),t0=now-SPAN,pts=[],max=1,ev=p?p.ev:[];
+    for(var t=t0;t<=now;t+=STEP){var a=rateAt(ev,'',t),o=rateAt(ev,'o',t),k=rateAt(ev,'k',t);pts.push([t,a,o,k]);if(a>max)max=a}
+    max=Math.ceil(max/4)*4;
+    function X(t){return L+(t-t0)/SPAN*(W-L-R)}function Y(v){return T+(1-v/max)*(H-T-B)}
+    function line(i,c,w){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" points="'+pts.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[i]).toFixed(1)}).join(' ')+'"/>'}
+    var g='';
+    for(var i=0;i<=4;i++){var v=max*i/4,y=Y(v);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e6e8ea"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="#7a8288">'+f1(v)+'</text>'}
+    for(var m=0;m<=5;m++){var x=X(t0+m*60000);g+='<text x="'+x+'" y="'+(H-5)+'" text-anchor="'+(m===0?'start':m===5?'end':'middle')+'" font-size="10" fill="#7a8288">'+(m===5?'now':'-'+(5-m)+'m')+'</text>'}
+    svg.innerHTML=g+line(1,'#7a8288',2)+line(2,'#62c462',2)+line(3,'#ee5f5b',2)}
+  function stats(){
+    var p=focusP();$('statsTitle').textContent='Live rates'+(p?' — '+p.name:'');
+    var n=p?p.ok+p.ko:0,min=p?el(p)/60000:0;
+    $('sOk').textContent=p&&min>=1/60?f1(p.ok/min):'–';
+    $('sKo').textContent=p&&min>=1/60?f1(p.ko/min):'–';
+    $('sAll').textContent=p&&min>=1/60?f1(n/min):'–';
+    $('sPct').textContent=n?Math.round(p.ok/n*100)+'%':'–';
+    $('sAvg').textContent=n?f1(el(p)/1000/n)+' s':'–';
+    chart(p)}
 
   function tick(){
     var total=0,iv=every();
@@ -146,45 +192,50 @@ button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:v
       else if(li)li.querySelector('.next').textContent='';
       if(li){li.querySelector('.t').textContent=fmt(ms);
         li.querySelector('[data-ok]').textContent=p.ok;li.querySelector('[data-ko]').textContent=p.ko}});
-    totalEl.textContent=fmt(total)}
+    totalEl.textContent=fmt(total);stats()}
 
   // ── Actions ─────────────────────────────────────────────────────────────────
-  function score(kind){var p=running();if(!p)return;p[kind]++;cycle[p.id]=Date.now();save();tick()}
+  function score(p,kind){
+    p[kind]++;p.ev.push([Date.now(),kind==='ok'?'o':'k']);if(p.ev.length>3000)p.ev.splice(0,p.ev.length-3000);
+    if(p.since)cycle[p.id]=Date.now();save();tick()}
   function toggleByKey(){
     var run=running();
     if(run){pause(run);setLast(run.id)}
-    else{var p=projects.filter(function(x){return x.id===lastId})[0]||(projects.length===1?projects[0]:null);if(!p)return;start(p)}
+    else{var p=projects.filter(function(x){return x.id===lastId})[0]||(projects.length===1?projects[0]:null);if(!p)return;start(p);ctx()}
     save();render()}
 
   $('add').addEventListener('submit',function(e){
     e.preventDefault();var v=$('name').value.trim();if(!v)return;
-    projects.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,ms:0,since:null,ok:0,ko:0});
-    $('name').value='';save();render()});
+    projects.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,ms:0,since:null,ok:0,ko:0,ev:[]});
+    $('name').value='';$('name').blur();save();render()});
   list.addEventListener('click',function(e){
     var bt=e.target.closest('button[data-act]');if(!bt)return;
     var id=bt.closest('li').dataset.id,p=projects.filter(function(x){return x.id===id})[0];if(!p)return;
     var a=bt.dataset.act;
-    if(a==='toggle'){if(p.since){pause(p);setLast(p.id)}else start(p);ctx()}
-    else if(a==='ok'||a==='ko'){if(p.since){score(a)}else{p[a]++}}
-    else if(a==='reset'){p.ms=0;p.ok=0;p.ko=0;if(p.since){p.since=Date.now();cycle[p.id]=Date.now()}}
+    if(a==='toggle'){if(p.since){pause(p);setLast(p.id)}else{start(p);ctx()}}
+    else if(a==='ok'||a==='ko'){setLast(p.id);score(p,a)}
+    else if(a==='reset'){p.ms=0;p.ok=0;p.ko=0;p.ev=[];if(p.since){p.since=Date.now();cycle[p.id]=Date.now()}}
     else{delete cycle[id];projects=projects.filter(function(x){return x.id!==id})}
     save();render()});
 
-  // Keyboard: Enter pause/resume, ↑ success, ↓ failure. Typing in a box keeps its normal keys.
+  // Keyboard: Enter pause/resume, ↑ success, ↓ failure.
+  // In the project-name box they work while it is empty; in the seconds box only Enter (arrows change the number).
   document.addEventListener('keydown',function(e){
-    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-    var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='checkbox')))return;
-    if(e.key==='Enter'){e.preventDefault();toggleByKey()}
-    else if(e.key==='ArrowUp'){e.preventDefault();score('ok')}
-    else if(e.key==='ArrowDown'){e.preventDefault();score('ko')}});
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    var t=e.target,tag=t&&t.tagName,type=t&&t.type;
+    if(tag==='TEXTAREA'||(tag==='INPUT'&&type==='text'&&t.value!==''))return;
+    if(tag==='INPUT'&&type==='number'&&e.key!=='Enter')return;
+    if(e.key==='Enter'){e.preventDefault();if(tag==='INPUT'&&type!=='checkbox')t.blur();toggleByKey()}
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      var p=running();if(!p)return;e.preventDefault();score(p,e.key==='ArrowUp'?'ok':'ko')}});
 
   beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)play()});
-  secs.addEventListener('input',function(){Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()});markPresets();saveBeep()});
-  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()});markPresets();saveBeep()});
+  function resetCycles(){Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()})}
+  secs.addEventListener('input',function(){resetCycles();markPresets();saveBeep()});
+  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;resetCycles();markPresets();saveBeep()});
   soundsEl.addEventListener('click',function(e){var bt=e.target.closest('button[data-k]');if(!bt)return;sound=bt.dataset.k;markSounds();saveBeep();play()});
 
   var r=running();if(r)cycle[r.id]=Date.now();
   markSounds();markPresets();render();setInterval(tick,250);
 })();
 </script>
-</main></body></html>
