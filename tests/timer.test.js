@@ -77,6 +77,12 @@ async function fresh(opts = {}) {
   page.on('pageerror', (e) => page.errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL|ERR_BLOCKED|net::ERR_/.test(m.text())) page.errs.push(m.text()); }); /* third-party loads (analytics, CDN) may be blocked where tests run */
   await page.addInitScript(FAKE_AUDIO);
+  if (!opts.defaults) { /* most tests start from a blank slate; opts.defaults = true gives a true first visit */
+    await page.addInitScript(() => {
+      if (localStorage.getItem('ac.timer.v1') === null) localStorage.setItem('ac.timer.v1', '[]');
+      if (localStorage.getItem('ac.timer.beep.v1') === null) localStorage.setItem('ac.timer.beep.v1', JSON.stringify({ on: false, secs: 60, sound: 'bowl', on2: false, off2: 7, sound2: 'wood' }));
+    });
+  }
   await page.clock.install({ time: 0 });
   await page.goto(base + '/tools/timer/');
   await page.clock.pauseAt(600000); /* from here time moves ONLY via runFor(): no wall-clock flakiness */
@@ -299,6 +305,83 @@ test('layout: bell settings are in the LEFT column on desktop and stack under th
   p = await fresh({ viewport: { width: 380, height: 900 } }); await add(p, 'A');
   side = await box(p, '#sounds'); list = await box(p, '#list');
   ok(side.y > list.y, 'on phones the bell panel comes after the list'); ok(side.x < 60, 'and spans the width');
+});
+
+/* ── second sound inside each interval ── */
+const second = async (p, { iv = 10, off = 7, snd2 = 'wood', main = 'bowl' } = {}) => {
+  await p.click(`[data-k=${main}]`); await p.selectOption('#sound2', snd2);
+  await p.fill('#secs', String(iv)); await p.fill('#secs2', String(off)); await p.check('#beep2On');
+  await p.locator('body').click({ position: { x: 5, y: 5 } });
+  return () => p.evaluate(() => window.__snd.started); // oscillator counter
+};
+
+test('second sound: rings at 7s inside a 10s interval, every interval, with its own sound', async () => {
+  const p = await fresh(); await add(p, 'A'); await p.check('#beepOn'); const osc = await second(p);
+  await p.keyboard.press('Enter'); const o0 = await osc();
+  await p.clock.runFor(6800); eq(await osc(), o0, 'nothing before 7s');
+  await p.clock.runFor(400); eq(await osc(), o0 + OSC.wood, 'wood block at 7s');
+  await p.clock.runFor(3000); eq(await osc(), o0 + OSC.wood + OSC.bowl, 'main bowl at 10s');
+  await p.clock.runFor(7200); eq(await osc(), o0 + 2 * OSC.wood + OSC.bowl, 'wood again at 17s (7s into the next interval)');
+  await p.clock.runFor(3000); eq(await osc(), o0 + 2 * OSC.wood + 2 * OSC.bowl, 'bowl at 20s');
+});
+
+test('second sound works without the main bell, and not when its checkbox is off', async () => {
+  let p = await fresh(); await add(p, 'A'); let osc = await second(p); await p.keyboard.press('Enter'); let o0 = await osc();
+  await p.clock.runFor(10500); eq(await osc(), o0 + OSC.wood, 'only the second sound (main bell off)');
+  p = await fresh(); await add(p, 'A'); await p.check('#beepOn'); osc = await second(p); await p.uncheck('#beep2On');
+  await p.keyboard.press('Enter'); o0 = await osc(); await p.clock.runFor(10500); eq(await osc(), o0 + OSC.bowl, 'only the main bell');
+});
+
+test('↑ / ↓ restart the cycle, so the second sound moves with it', async () => {
+  const p = await fresh(); await add(p, 'A'); const osc = await second(p, { iv: 10, off: 7 });
+  await p.keyboard.press('Enter'); const o0 = await osc();
+  await p.clock.runFor(5000); await p.keyboard.press('ArrowUp'); /* cycle restarts: 7s mark is now at t=12s */
+  await p.clock.runFor(6000); eq(await osc(), o0, 'would have fired at 7s, but ↑ at 5s restarted the cycle');
+  await p.clock.runFor(1400); eq(await osc(), o0 + OSC.wood, 'fires 7s after the press');
+});
+
+test('second sound must be smaller than the interval: otherwise it is ignored and the user is told why', async () => {
+  const p = await fresh(); await add(p, 'A'); const osc = await second(p, { iv: 10, off: 12 });
+  ok(/smaller/i.test(await txt(p, '#hint2')), 'hint shown'); await p.keyboard.press('Enter'); const o0 = await osc();
+  await p.clock.runFor(15000); eq(await osc(), o0, 'silent: invalid offset');
+  await p.fill('#secs2', '3'); eq((await txt(p, '#hint2')).trim(), '', 'hint cleared once valid');
+});
+
+test('second-sound settings persist; countdown label names the next event', async () => {
+  let p = await fresh(); await add(p, 'A'); await p.check('#beepOn'); await second(p, { iv: 10, off: 7, snd2: 'chime' });
+  await p.keyboard.press('Enter'); await p.clock.runFor(2000);
+  ok(/🔉 next in 5s/.test(await txt(p, '.next')), 'label points at the second sound: ' + (await txt(p, '.next')));
+  await p.clock.runFor(6000); ok(/🔔 next in [12]s/.test(await txt(p, '.next')), 'then at the main bell: ' + (await txt(p, '.next')));
+  const saved = await p.evaluate(() => JSON.stringify(localStorage));
+  const p2 = await browser.newPage(); await p2.addInitScript(FAKE_AUDIO); await p2.addInitScript((x) => { const o = JSON.parse(x); Object.keys(o).forEach((k) => localStorage.setItem(k, o[k])); }, saved);
+  await p2.goto(base + '/tools/timer/');
+  ok(await p2.isChecked('#beep2On')); eq(await p2.inputValue('#secs2'), '7'); eq(await p2.inputValue('#sound2'), 'chime');
+});
+
+/* ── first-visit defaults ── */
+test('first visit: a project is ready and selected, both bells are on, interval is 10 s', async () => {
+  const p = await fresh({ defaults: true });
+  eq(await p.locator('li.p').count(), 1, 'one default project'); eq(await txt(p, '.n'), 'Project 1');
+  ok(await p.isChecked('#beepOn'), 'main bell on'); ok(await p.isChecked('#beep2On'), 'second sound on');
+  eq(await p.inputValue('#secs'), '10'); eq(await p.inputValue('#secs2'), '7');
+  eq(await p.getAttribute('[data-s="10"]', 'aria-pressed'), 'true', '10 s preset highlighted');
+  eq(await running(p), 0, 'not running until you press Enter');
+  ok(/Project 1/.test(await txt(p, '#statsTitle')), 'selected: rates panel follows it');
+});
+
+test('first visit: Enter starts the default project straight away, and both bells ring on a 10 s cycle', async () => {
+  const p = await fresh({ defaults: true }); await p.locator('body').click({ position: { x: 5, y: 5 } });
+  await p.keyboard.press('Enter'); eq(await running(p), 1);
+  const osc = () => p.evaluate(() => window.__snd.started); const o0 = await osc();
+  await p.clock.runFor(7400); eq(await osc(), o0 + OSC.wood, 'second sound (wood) at 7 s');
+  await p.clock.runFor(3000); eq(await osc(), o0 + OSC.wood + OSC.bowl, 'main bell (bowl) at 10 s');
+  await p.keyboard.press('ArrowUp'); eq(await txt(p, '[data-ok]'), '1');
+});
+
+test('defaults are first-visit only: deleting the default project sticks after a reload; changed settings stick too', async () => {
+  const p = await fresh({ defaults: true }); await p.locator('[data-act=delete]').click(); eq(await p.locator('li.p').count(), 0);
+  await p.uncheck('#beepOn'); await p.fill('#secs', '25');
+  await p.reload(); eq(await p.locator('li.p').count(), 0, 'not re-created'); ok(!(await p.isChecked('#beepOn')), 'bell stays off'); eq(await p.inputValue('#secs'), '25');
 });
 
 /* ── run ── */

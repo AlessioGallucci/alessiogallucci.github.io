@@ -2,15 +2,18 @@
 (function(){
   var KEY='ac.timer.v1', BK='ac.timer.beep.v1', LK='ac.timer.last.v1';
   var $=function(i){return document.getElementById(i)};
-  var list=$('list'),empty=$('empty'),totalEl=$('total'),beepOn=$('beepOn'),secs=$('secs'),soundsEl=$('sounds');
-  var projects=[],audio=null,cycle={},sound='bowl',lastId=null;
+  var list=$('list'),empty=$('empty'),totalEl=$('total'),beepOn=$('beepOn'),secs=$('secs'),soundsEl=$('sounds'),on2=$('beep2On'),off2=$('secs2'),snd2=$('sound2'),hint2=$('hint2');
+  var projects=[],audio=null,cycle={},mid={},sound='bowl',lastId=null;
   try{projects=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
-  try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60;sound=b.sound||'bowl'}}catch(e){}
+  try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60;sound=b.sound||'bowl';on2.checked=!!b.on2;off2.value=b.off2||7;snd2.value=b.sound2||'wood'}}catch(e){}
   try{lastId=localStorage.getItem(LK)}catch(e){}
   projects.forEach(function(p){p.ok=p.ok||0;p.ko=p.ko||0;p.ev=p.ev||[]});
+  /* First visit only (nothing saved yet): start with one project ready and selected. Deleting it later sticks. */
+  var firstVisit=false;try{firstVisit=localStorage.getItem(KEY)===null}catch(e){}
+  if(firstVisit&&!projects.length){var d={id:'p'+Date.now().toString(36),name:'Project 1',ms:0,since:null,ok:0,ko:0,ev:[]};projects.push(d);lastId=d.id;try{localStorage.setItem(KEY,JSON.stringify(projects));localStorage.setItem(LK,d.id)}catch(e){}}
 
   function save(){try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){}}
-  function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60,sound:sound}))}catch(e){}}
+  function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60,sound:sound,on2:on2.checked,off2:parseInt(off2.value,10)||7,sound2:snd2.value}))}catch(e){}}
   function setLast(id){lastId=id;try{localStorage.setItem(LK,id)}catch(e){}}
   function el(p){return p.ms+(p.since?Date.now()-p.since:0)}
   function fmt(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h+':'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r}
@@ -89,14 +92,21 @@
     chart(p)}
 
   var lastStats=0;
+  function offset(){var n=parseInt(off2.value,10);return n>0?n*1000:0}
+  function midOk(){return on2.checked&&offset()>0&&offset()<every()}
+  function hint(){hint2.textContent=on2.checked&&!midOk()?'Must be smaller than the interval ('+(every()/1000)+' s)':''}
   function tick(force){
     var total=0,iv=every();
     projects.forEach(function(p){
       var ms=el(p);total+=ms;var li=list.querySelector('[data-id="'+p.id+'"]');
       if(p.since){
         var left=iv-(Date.now()-(cycle[p.id]||(cycle[p.id]=Date.now())));
-        if(left<=0){cycle[p.id]=Date.now();left=iv;if(beepOn.checked)play()}
-        if(li)li.querySelector('.next').innerHTML=beepOn.checked?'🔔 next in <b>'+Math.ceil(left/1000)+'s</b>':''}
+        var inCycle=Date.now()-cycle[p.id],o=offset();
+        if(midOk()&&mid[p.id]!==cycle[p.id]&&inCycle>=o){mid[p.id]=cycle[p.id];play(snd2.value)}
+        if(left<=0){cycle[p.id]=Date.now();left=iv;inCycle=0;if(beepOn.checked)play()}
+        var nextMs=beepOn.checked?left:Infinity,icon='🔔';
+        if(midOk()&&mid[p.id]!==cycle[p.id]&&o-inCycle<nextMs){nextMs=o-inCycle;icon='🔉'}
+        if(li)li.querySelector('.next').innerHTML=nextMs<Infinity?icon+' next in <b>'+Math.max(0,Math.ceil(nextMs/1000))+'s</b>':''}
       else if(li)li.querySelector('.next').textContent='';
       if(li){li.querySelector('.t').textContent=fmt(ms);
         li.querySelector('[data-ok]').textContent=p.ok;li.querySelector('[data-ko]').textContent=p.ko}});
@@ -140,10 +150,13 @@
 
   beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)play()});
   function resetCycles(){Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()})}
-  secs.addEventListener('input',function(){resetCycles();markPresets();saveBeep()});
-  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;resetCycles();markPresets();saveBeep()});
+  secs.addEventListener('input',function(){resetCycles();markPresets();saveBeep();hint()});
+  on2.addEventListener('change',function(){resetCycles();saveBeep();hint();if(on2.checked&&midOk())play(snd2.value)});
+  off2.addEventListener('input',function(){resetCycles();saveBeep();hint()});
+  snd2.addEventListener('change',function(){saveBeep();play(snd2.value)});
+  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;resetCycles();markPresets();saveBeep();hint()});
   soundsEl.addEventListener('click',function(e){var bt=e.target.closest('button[data-k]');if(!bt)return;sound=bt.dataset.k;markSounds();saveBeep();play()});
 
   var r=running();if(r)cycle[r.id]=Date.now();audioStatus();
-  markSounds();markPresets();render();setInterval(tick,100);
+  markSounds();markPresets();hint();render();setInterval(tick,100);
 })();

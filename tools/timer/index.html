@@ -15,8 +15,8 @@ author_profile: false
 <div class="pt-card">
   <h3>🔔 Bell</h3>
   <div class="pt-row">
-    <label class="pt-row"><input type="checkbox" id="beepOn"> <b>Ring every</b></label>
-    <input type="number" id="secs" min="1" max="3600" step="1" value="60" inputmode="numeric" aria-label="Seconds between sounds">
+    <label class="pt-row"><input type="checkbox" id="beepOn" checked> <b>Ring every</b></label>
+    <input type="number" id="secs" min="1" max="3600" step="1" value="10" inputmode="numeric" aria-label="Seconds between sounds">
     <span class="pt-mute">seconds while a timer runs</span>
   </div>
   <div class="pt-row pt-gap" id="presets" role="group" aria-label="Quick intervals">
@@ -31,6 +31,15 @@ author_profile: false
     <button type="button" role="radio" data-k="gong"><span>🥁</span>Gong</button>
     <button type="button" role="radio" data-k="wood"><span>🪵</span>Wood block</button>
     <button type="button" role="radio" data-k="beep"><span>📣</span>Beep</button>
+  </div>
+  <div class="pt-second">
+    <label class="pt-row"><input type="checkbox" id="beep2On" checked> <b>Second sound at</b></label>
+    <div class="pt-row"><input type="number" id="secs2" min="1" max="3599" step="1" value="7" inputmode="numeric" aria-label="Seconds into each interval for the second sound"> <span class="pt-mute">s into each interval</span></div>
+    <select id="sound2" aria-label="Second sound">
+      <option value="wood">🪵 Wood block</option><option value="chime">🎐 Chime</option><option value="beep">📣 Beep</option>
+      <option value="bell">🔔 Temple bell</option><option value="bowl">🪘 Singing bowl</option><option value="gong">🥁 Gong</option>
+    </select>
+    <p class="pt-mute pt-small pt-bad" id="hint2" aria-live="polite"></p>
   </div>
   <p class="pt-mute pt-small">Click a sound to choose it and hear it. <b id="audioState" aria-live="polite"></b></p>
 </div>
@@ -108,10 +117,13 @@ author_profile: false
 #pt .pt-side .pt-row{gap:.5em}
 #pt .pt-side input[type=number]{width:5em}
 #pt .pt-side .pt-sounds{grid-template-columns:1fr 1fr}
+#pt .pt-second{margin-top:.9em;padding-top:.7em;border-top:1px solid var(--line);display:grid;gap:.5em}
+#pt .pt-second select{font:inherit;color:var(--ink);background:#fff;border:1px solid #d6d9dc;border-radius:4px;padding:.45em .5em;min-height:40px;width:100%}
+#pt .pt-second .pt-small{margin:0}
 #pt .pt-main{min-width:0}
 #pt .pt-main .pt-total{margin-top:0}
 @media(max-width:760px){#pt .pt-layout{grid-template-columns:minmax(0,1fr)}#pt .pt-side{position:static;order:2}}
 </style>
 
-<script src="timer.js?v=7"></script>
+<script src="timer.js?v=9"></script>
 
