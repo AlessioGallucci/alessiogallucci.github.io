@@ -33,7 +33,7 @@ li.p.run{background:var(--run);border-color:var(--accent)}
 </style></head><body><main>
 <a class="back" href="/tools/">← Tools</a>
 <h1>Project timer</h1>
-<p class="lead">One stopwatch per project. Only one runs at a time. Saved in this browser only.</p>
+<p class="lead">One stopwatch per project. Only one runs at a time. Saved in this browser only. Press <kbd>Enter</kbd> to pause, and again to resume.</p>
 
 <form class="panel row" id="add" autocomplete="off">
   <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
@@ -113,10 +113,25 @@ li.p.run{background:var(--run);border-color:var(--accent)}
     var bt=e.target.closest('button[data-act]');if(!bt)return;
     var id=bt.closest('li').dataset.id,p=projects.filter(function(x){return x.id===id})[0];if(!p)return;
     var a=bt.dataset.act;
-    if(a==='toggle'){if(p.since)pause(p);else{projects.forEach(pause);p.since=Date.now()}}
+    if(a==='toggle'){if(p.since){pause(p);setLast(p.id)}else{projects.forEach(pause);p.since=Date.now();setLast(p.id)}}
     else if(a==='reset'){p.ms=0;if(p.since)p.since=Date.now();delete last[p.id]}
     else projects=projects.filter(function(x){return x.id!==id});
     save();render()});
+  // Enter = pause the running timer; Enter again = resume the last one. (Typing in a box keeps Enter's normal job.)
+  var LK='ac.timer.last.v1',lastId=null;
+  try{lastId=localStorage.getItem(LK)}catch(e){}
+  function setLast(id){lastId=id;try{localStorage.setItem(LK,id)}catch(e){}}
+  function toggleByKey(){
+    var run=projects.filter(function(p){return p.since})[0];
+    if(run){pause(run);setLast(run.id)}
+    else{
+      var p=projects.filter(function(x){return x.id===lastId})[0]||(projects.length===1?projects[0]:null);
+      if(!p)return;projects.forEach(pause);p.since=Date.now();setLast(p.id)}
+    save();render()}
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='checkbox')))return;
+    e.preventDefault();toggleByKey()});
   beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)beep()});
   secs.addEventListener('input',function(){last={};mark();saveBeep()});
   $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;last={};mark();saveBeep()});
