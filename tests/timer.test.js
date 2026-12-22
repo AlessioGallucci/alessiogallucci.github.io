@@ -289,6 +289,18 @@ test('mobile: no horizontal overflow and every control is usable size', async ()
   eq(small.join(','), '', 'buttons shorter than 32px');
 });
 
+test('layout: bell settings are in the LEFT column on desktop and stack under the list on phones', async () => {
+  let p = await fresh({ viewport: { width: 1200, height: 900 } }); await add(p, 'A');
+  const box = (pg, sel) => pg.locator(sel).first().boundingBox();
+  let side = await box(p, '#sounds'), list = await box(p, '#list'), form = await box(p, '#add');
+  ok(side.x + side.width <= list.x + 1, 'bell panel is left of the project list');
+  const panel = await box(p, '.pt-side'); ok(Math.abs(panel.y - form.y) < 8, 'both columns start at the same top');
+  ok(await p.locator('.pt-side #beepOn, .pt-side #secs, .pt-side #presets, .pt-side #sounds, .pt-side #audioState').count() === 5, 'all bell controls are in the side panel');
+  p = await fresh({ viewport: { width: 380, height: 900 } }); await add(p, 'A');
+  side = await box(p, '#sounds'); list = await box(p, '#list');
+  ok(side.y > list.y, 'on phones the bell panel comes after the list'); ok(side.x < 60, 'and spans the width');
+});
+
 /* ── run ── */
 (async () => {
   if (process.env.LIVE_URL) { base = process.env.LIVE_URL.replace(/\/$/, ''); }

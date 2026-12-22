@@ -10,12 +10,10 @@ author_profile: false
 <p class="pt-lead">One stopwatch per project; only one runs at a time. Saved in this browser only.<br>
 <kbd>Enter</kbd> pause / resume &nbsp;·&nbsp; <kbd>↑</kbd> success &nbsp;·&nbsp; <kbd>↓</kbd> failure &nbsp;(each restarts the interval countdown)</p>
 
-<form class="pt-card pt-row" id="add" autocomplete="off">
-  <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
-  <button class="btn btn--info" type="submit">Add</button>
-</form>
-
+<div class="pt-layout">
+<aside class="pt-side" aria-label="Bell settings">
 <div class="pt-card">
+  <h3>🔔 Bell</h3>
   <div class="pt-row">
     <label class="pt-row"><input type="checkbox" id="beepOn"> <b>Ring every</b></label>
     <input type="number" id="secs" min="1" max="3600" step="1" value="60" inputmode="numeric" aria-label="Seconds between sounds">
@@ -36,6 +34,12 @@ author_profile: false
   </div>
   <p class="pt-mute pt-small">Click a sound to choose it and hear it. <b id="audioState" aria-live="polite"></b></p>
 </div>
+</aside>
+<div class="pt-main">
+<form class="pt-card pt-row" id="add" autocomplete="off">
+  <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
+  <button class="btn btn--info" type="submit">Add</button>
+</form>
 
 <p class="pt-total">Total tracked: <b id="total">0:00:00</b></p>
 <ul class="pt-list" id="list"></ul>
@@ -53,6 +57,8 @@ author_profile: false
   <svg id="chart" viewBox="0 0 600 190" role="img" aria-label="Live chart of resets, successes and failures per minute over the last 5 minutes"></svg>
   <p class="pt-legend"><span class="pt-key" style="background:#7a8288"></span>all resets <span class="pt-key" style="background:#62c462"></span>successes <span class="pt-key" style="background:#ee5f5b"></span>failures
     <span class="pt-mute"> — per minute, trailing 60 s, last 5 min</span></p>
+</div>
+</div>
 </div>
 <noscript><p class="pt-empty">This tool needs JavaScript.</p></noscript>
 </div>
@@ -96,7 +102,16 @@ author_profile: false
 #pt .pt-legend{margin:.5em 0 0;font-size:.8em}
 #pt .pt-key{display:inline-block;width:.9em;height:.25em;border-radius:2px;margin:0 .3em 0 .8em;vertical-align:middle}
 #pt .pt-key:first-child{margin-left:0}
+#pt .pt-layout{display:grid;grid-template-columns:15.5em minmax(0,1fr);gap:1.2em;align-items:start}
+#pt .pt-side{position:sticky;top:1em}
+#pt .pt-side .pt-card{margin-bottom:0}
+#pt .pt-side .pt-row{gap:.5em}
+#pt .pt-side input[type=number]{width:5em}
+#pt .pt-side .pt-sounds{grid-template-columns:1fr 1fr}
+#pt .pt-main{min-width:0}
+#pt .pt-main .pt-total{margin-top:0}
+@media(max-width:760px){#pt .pt-layout{grid-template-columns:minmax(0,1fr)}#pt .pt-side{position:static;order:2}}
 </style>
 
-<script src="timer.js?v=6"></script>
+<script src="timer.js?v=7"></script>
 
