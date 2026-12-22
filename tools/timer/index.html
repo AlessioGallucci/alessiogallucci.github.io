@@ -3,14 +3,15 @@
 <title>Project timer · Alessio Gallucci</title>
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--bg:#fff;--soft:#f6f7f9;--ink:#1f2328;--mute:#5f6670;--line:#d8dce1;--accent:#1a73e8;--on:#fff;--run:#e6f4ea}
-@media(prefers-color-scheme:dark){:root{--bg:#14171a;--soft:#1d2125;--ink:#e8eaed;--mute:#9aa0a6;--line:#2f3439;--accent:#6aa9ff;--on:#0b1220;--run:#17301f}}
+:root{--bg:#fff;--soft:#f6f7f9;--ink:#1f2328;--mute:#5f6670;--line:#d8dce1;--accent:#1a73e8;--on:#fff;--run:#e6f4ea;--good:#188038;--bad:#c5221f}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--soft:#1d2125;--ink:#e8eaed;--mute:#9aa0a6;--line:#2f3439;--accent:#6aa9ff;--on:#0b1220;--run:#17301f;--good:#81c995;--bad:#f28b82}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
 a.back{color:var(--mute);text-decoration:none;font-size:14px}a.back:hover{color:var(--accent)}
 h1{margin:10px 0 4px;font-size:30px;letter-spacing:-.5px}
 p.lead{margin:0 0 24px;color:var(--mute)}
+kbd{font:600 12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--ink)}
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
@@ -20,20 +21,29 @@ button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--in
 button:hover{border-color:var(--accent)}
 button.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}
 button.chip{padding:5px 11px;min-height:0;font-weight:500;border-radius:999px}
-button.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button[aria-pressed=true],button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .mute{color:var(--mute);font-size:14px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}
+.sounds button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;font-weight:500;font-size:13px}
+.sounds button span{font-size:22px;line-height:1}
 .total{margin:18px 2px 10px;color:var(--mute)}.total b{color:var(--ink);font-variant-numeric:tabular-nums}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 li.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
 li.p.run{background:var(--run);border-color:var(--accent)}
 .n{font-weight:650;overflow-wrap:anywhere}
 .t{font:600 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
-.acts{grid-column:1/-1;display:flex;gap:8px}
+.score{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums;font-weight:650}
+.score .g{color:var(--good)}.score .b{color:var(--bad)}
+.next{justify-self:end;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.next b{color:var(--ink)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+button.good{border-color:var(--good);color:var(--good)}button.bad{border-color:var(--bad);color:var(--bad)}
 .empty{color:var(--mute);padding:18px 2px}
 </style></head><body><main>
 <a class="back" href="/tools/">← Tools</a>
 <h1>Project timer</h1>
-<p class="lead">One stopwatch per project. Only one runs at a time. Saved in this browser only. Press <kbd>Enter</kbd> to pause, and again to resume.</p>
+<p class="lead">One stopwatch per project; only one runs at a time. Saved in this browser only.<br>
+<kbd>Enter</kbd> pause / resume · <kbd>↑</kbd> success · <kbd>↓</kbd> failure (each restarts the interval countdown)</p>
 
 <form class="panel row" id="add" autocomplete="off">
   <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
@@ -42,101 +52,139 @@ li.p.run{background:var(--run);border-color:var(--accent)}
 
 <div class="panel">
   <div class="row">
-    <label class="row" style="gap:8px"><input type="checkbox" id="beepOn"> <b>Sound every</b></label>
+    <label class="row" style="gap:8px"><input type="checkbox" id="beepOn"> <b>Ring every</b></label>
     <input type="number" id="secs" min="1" max="3600" step="1" value="60" inputmode="numeric" aria-label="Seconds between sounds">
     <span class="mute">seconds while a timer runs</span>
-    <button type="button" id="test">Test sound</button>
   </div>
   <div class="row" style="margin-top:10px" id="presets" role="group" aria-label="Quick intervals">
     <button class="chip" data-s="10">10 s</button><button class="chip" data-s="30">30 s</button>
     <button class="chip" data-s="60">1 min</button><button class="chip" data-s="300">5 min</button>
     <button class="chip" data-s="900">15 min</button>
   </div>
+  <div class="sounds" id="sounds" role="radiogroup" aria-label="Sound">
+    <button type="button" role="radio" data-k="bowl"><span>🪘</span>Singing bowl</button>
+    <button type="button" role="radio" data-k="bell"><span>🔔</span>Temple bell</button>
+    <button type="button" role="radio" data-k="chime"><span>🎐</span>Chime</button>
+    <button type="button" role="radio" data-k="gong"><span>🥁</span>Gong</button>
+    <button type="button" role="radio" data-k="wood"><span>🪵</span>Wood block</button>
+    <button type="button" role="radio" data-k="beep"><span>📣</span>Beep</button>
+  </div>
+  <p class="mute" style="margin:8px 0 0">Click a sound to choose it and hear it.</p>
 </div>
 
 <p class="total">Total tracked: <b id="total">0:00:00</b></p>
-<ul id="list" aria-live="polite"></ul>
+<ul id="list" aria-live="off"></ul>
 <p class="empty" id="empty">No projects yet — add one above, then press Start.</p>
 <noscript><p class="empty">This tool needs JavaScript.</p></noscript>
 
 <script>
 (function(){
-  var KEY='ac.timer.v1', BK='ac.timer.beep.v1';
+  var KEY='ac.timer.v1', BK='ac.timer.beep.v1', LK='ac.timer.last.v1';
   var $=function(i){return document.getElementById(i)};
-  var list=$('list'),empty=$('empty'),totalEl=$('total'),beepOn=$('beepOn'),secs=$('secs');
-  var projects=[],audio=null,last={};
+  var list=$('list'),empty=$('empty'),totalEl=$('total'),beepOn=$('beepOn'),secs=$('secs'),soundsEl=$('sounds');
+  var projects=[],audio=null,cycle={},sound='bowl',lastId=null;
   try{projects=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
-  try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60}}catch(e){}
+  try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60;sound=b.sound||'bowl'}}catch(e){}
+  try{lastId=localStorage.getItem(LK)}catch(e){}
+  projects.forEach(function(p){p.ok=p.ok||0;p.ko=p.ko||0});
+
   function save(){try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){}}
-  function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60}))}catch(e){}}
+  function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60,sound:sound}))}catch(e){}}
+  function setLast(id){lastId=id;try{localStorage.setItem(LK,id)}catch(e){}}
   function el(p){return p.ms+(p.since?Date.now()-p.since:0)}
   function fmt(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h+':'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r}
-  function pause(p){if(p.since){p.ms+=Date.now()-p.since;p.since=null}}
+  function pause(p){if(p.since){p.ms+=Date.now()-p.since;p.since=null}delete cycle[p.id]}
+  function start(p){projects.forEach(pause);p.since=Date.now();cycle[p.id]=Date.now();setLast(p.id)}
   function every(){var n=parseInt(secs.value,10);return(n>0?n:60)*1000}
-  function beep(){
-    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-      audio=audio||new AC();if(audio.state==='suspended')audio.resume();
-      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
-      o.frequency.value=880;g.gain.setValueAtTime(.0001,t);
-      g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
-      o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.45)}catch(e){}
-  }
-  function mark(){[].forEach.call($('presets').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.s===String(parseInt(secs.value,10))))})}
+  function running(){return projects.filter(function(p){return p.since})[0]}
+
+  // ── Sounds (synthesised with Web Audio, no files) ───────────────────────────
+  function ctx(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audio=audio||new AC();if(audio.state==='suspended')audio.resume();return audio}
+  function partials(a,base,parts,gains,dur,type){
+    var t=a.currentTime;
+    parts.forEach(function(m,i){
+      var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=base*m;
+      var peak=(gains[i]||.1)*.5,d=dur/(1+i*.45);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)})}
+  var SOUNDS={
+    bowl:function(a){partials(a,196,[1,2.71,5.2,8.4],[.9,.45,.2,.1],5)},
+    bell:function(a){partials(a,523,[1,2,3,4.2,5.4],[.8,.5,.35,.2,.1],3.2)},
+    chime:function(a){partials(a,1319,[1,1.34],[.6,.4],1.6)},
+    gong:function(a){partials(a,98,[1,1.52,2.4,3.1,4.6],[.9,.6,.4,.25,.12],5)},
+    wood:function(a){partials(a,820,[1,2.3],[1,.3],.18,'triangle')},
+    beep:function(a){partials(a,880,[1],[.8],.4)}};
+  function play(k){try{var a=ctx();if(a)(SOUNDS[k||sound]||SOUNDS.bowl)(a)}catch(e){}}
+  function markSounds(){[].forEach.call(soundsEl.children,function(c){c.setAttribute('aria-checked',String(c.dataset.k===sound))})}
+  function markPresets(){[].forEach.call($('presets').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.s===String(parseInt(secs.value,10))))})}
+
+  // ── Rendering ───────────────────────────────────────────────────────────────
   function render(){
     list.textContent='';
     projects.forEach(function(p){
       var li=document.createElement('li');li.className='p'+(p.since?' run':'');li.dataset.id=p.id;
       var n=document.createElement('span');n.className='n';n.textContent=p.name;
       var t=document.createElement('span');t.className='t';t.textContent=fmt(el(p));
+      var sc=document.createElement('span');sc.className='score';
+      sc.innerHTML='<span class="g">▲ <span data-ok></span></span><span class="b">▼ <span data-ko></span></span>';
+      var nx=document.createElement('span');nx.className='next';
       var a=document.createElement('div');a.className='acts';
-      [[p.since?'Pause':'Start','toggle','pri'],['Reset','reset',''],['Delete','delete','']].forEach(function(x){
+      [[p.since?'Pause':'Start','toggle','pri'],['▲ Success','ok','good'],['▼ Failure','ko','bad'],['Reset','reset',''],['Delete','delete','']].forEach(function(x){
         var bt=document.createElement('button');bt.type='button';bt.className=x[2];bt.dataset.act=x[1];
-        bt.textContent=x[0];bt.setAttribute('aria-label',x[0]+' '+p.name);a.appendChild(bt)});
-      li.append(n,t,a);list.appendChild(li)});
-    empty.hidden=projects.length>0;tick();
-  }
+        bt.textContent=x[0];bt.setAttribute('aria-label',x[0].replace(/[▲▼] /,'')+' '+p.name);a.appendChild(bt)});
+      li.append(n,t,sc,nx,a);list.appendChild(li)});
+    empty.hidden=projects.length>0;tick(true)}
+
   function tick(){
-    var total=0;
+    var total=0,iv=every();
     projects.forEach(function(p){
-      var ms=el(p);total+=ms;var bucket=Math.floor(ms/every());
-      if(!p.since)delete last[p.id];
-      else if(!(p.id in last))last[p.id]=bucket;
-      else if(bucket>last[p.id]){last[p.id]=bucket;if(beepOn.checked)beep()}
-      var t=list.querySelector('[data-id="'+p.id+'"] .t');if(t)t.textContent=fmt(ms)});
-    totalEl.textContent=fmt(total);
-  }
+      var ms=el(p);total+=ms;var li=list.querySelector('[data-id="'+p.id+'"]');
+      if(p.since){
+        var left=iv-(Date.now()-(cycle[p.id]||(cycle[p.id]=Date.now())));
+        if(left<=0){cycle[p.id]=Date.now();left=iv;if(beepOn.checked)play()}
+        if(li)li.querySelector('.next').innerHTML=beepOn.checked?'🔔 next in <b>'+Math.ceil(left/1000)+'s</b>':''}
+      else if(li)li.querySelector('.next').textContent='';
+      if(li){li.querySelector('.t').textContent=fmt(ms);
+        li.querySelector('[data-ok]').textContent=p.ok;li.querySelector('[data-ko]').textContent=p.ko}});
+    totalEl.textContent=fmt(total)}
+
+  // ── Actions ─────────────────────────────────────────────────────────────────
+  function score(kind){var p=running();if(!p)return;p[kind]++;cycle[p.id]=Date.now();save();tick()}
+  function toggleByKey(){
+    var run=running();
+    if(run){pause(run);setLast(run.id)}
+    else{var p=projects.filter(function(x){return x.id===lastId})[0]||(projects.length===1?projects[0]:null);if(!p)return;start(p)}
+    save();render()}
+
   $('add').addEventListener('submit',function(e){
     e.preventDefault();var v=$('name').value.trim();if(!v)return;
-    projects.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,ms:0,since:null});
+    projects.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,ms:0,since:null,ok:0,ko:0});
     $('name').value='';save();render()});
   list.addEventListener('click',function(e){
     var bt=e.target.closest('button[data-act]');if(!bt)return;
     var id=bt.closest('li').dataset.id,p=projects.filter(function(x){return x.id===id})[0];if(!p)return;
     var a=bt.dataset.act;
-    if(a==='toggle'){if(p.since){pause(p);setLast(p.id)}else{projects.forEach(pause);p.since=Date.now();setLast(p.id)}}
-    else if(a==='reset'){p.ms=0;if(p.since)p.since=Date.now();delete last[p.id]}
-    else projects=projects.filter(function(x){return x.id!==id});
+    if(a==='toggle'){if(p.since){pause(p);setLast(p.id)}else start(p);ctx()}
+    else if(a==='ok'||a==='ko'){if(p.since){score(a)}else{p[a]++}}
+    else if(a==='reset'){p.ms=0;p.ok=0;p.ko=0;if(p.since){p.since=Date.now();cycle[p.id]=Date.now()}}
+    else{delete cycle[id];projects=projects.filter(function(x){return x.id!==id})}
     save();render()});
-  // Enter = pause the running timer; Enter again = resume the last one. (Typing in a box keeps Enter's normal job.)
-  var LK='ac.timer.last.v1',lastId=null;
-  try{lastId=localStorage.getItem(LK)}catch(e){}
-  function setLast(id){lastId=id;try{localStorage.setItem(LK,id)}catch(e){}}
-  function toggleByKey(){
-    var run=projects.filter(function(p){return p.since})[0];
-    if(run){pause(run);setLast(run.id)}
-    else{
-      var p=projects.filter(function(x){return x.id===lastId})[0]||(projects.length===1?projects[0]:null);
-      if(!p)return;projects.forEach(pause);p.since=Date.now();setLast(p.id)}
-    save();render()}
+
+  // Keyboard: Enter pause/resume, ↑ success, ↓ failure. Typing in a box keeps its normal keys.
   document.addEventListener('keydown',function(e){
-    if(e.key!=='Enter'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='checkbox')))return;
-    e.preventDefault();toggleByKey()});
-  beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)beep()});
-  secs.addEventListener('input',function(){last={};mark();saveBeep()});
-  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;last={};mark();saveBeep()});
-  $('test').addEventListener('click',beep);
-  mark();render();setInterval(tick,500);
+    if(e.key==='Enter'){e.preventDefault();toggleByKey()}
+    else if(e.key==='ArrowUp'){e.preventDefault();score('ok')}
+    else if(e.key==='ArrowDown'){e.preventDefault();score('ko')}});
+
+  beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)play()});
+  secs.addEventListener('input',function(){Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()});markPresets();saveBeep()});
+  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;Object.keys(cycle).forEach(function(k){cycle[k]=Date.now()});markPresets();saveBeep()});
+  soundsEl.addEventListener('click',function(e){var bt=e.target.closest('button[data-k]');if(!bt)return;sound=bt.dataset.k;markSounds();saveBeep();play()});
+
+  var r=running();if(r)cycle[r.id]=Date.now();
+  markSounds();markPresets();render();setInterval(tick,250);
 })();
 </script>
 </main></body></html>
