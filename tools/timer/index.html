@@ -120,7 +120,7 @@ author_profile: false
   function running(){return projects.filter(function(p){return p.since})[0]}
   function focusP(){return running()||projects.filter(function(x){return x.id===lastId})[0]||projects[0]}
 
-  // ── Sounds (synthesised with Web Audio, no files) ───────────────────────────
+  /* Sounds (synthesised with Web Audio, no files). NOTE: use block comments only: the site layout minifies onto one line. */
   function ctx(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audio=audio||new AC();if(audio.state==='suspended')audio.resume();return audio}
   function partials(a,base,parts,gains,dur,type){
     var t=a.currentTime;
@@ -140,7 +140,7 @@ author_profile: false
   function markSounds(){[].forEach.call(soundsEl.children,function(c){c.setAttribute('aria-checked',String(c.dataset.k===sound))})}
   function markPresets(){[].forEach.call($('presets').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.s===String(parseInt(secs.value,10))))})}
 
-  // ── Rendering ───────────────────────────────────────────────────────────────
+  /* Rendering */
   function render(){
     list.textContent='';
     projects.forEach(function(p){
@@ -157,7 +157,7 @@ author_profile: false
       li.append(n,t,sc,nx,a);list.appendChild(li)});
     empty.hidden=projects.length>0;tick()}
 
-  // ── Live rates ──────────────────────────────────────────────────────────────
+  /* Live rates */
   var W=600,H=190,L=34,R=8,T=8,B=20,SPAN=300000,WIN=60000,STEP=2000;
   function f1(x){return x>=10?String(Math.round(x)):x.toFixed(1)}
   function rateAt(ev,kind,t){var c=0;for(var i=ev.length-1;i>=0;i--){var e=ev[i];if(e[0]<=t-WIN)break;if(e[0]<=t&&(!kind||e[1]===kind))c++}return c}
@@ -194,7 +194,7 @@ author_profile: false
         li.querySelector('[data-ok]').textContent=p.ok;li.querySelector('[data-ko]').textContent=p.ko}});
     totalEl.textContent=fmt(total);stats()}
 
-  // ── Actions ─────────────────────────────────────────────────────────────────
+  /* Actions */
   function score(p,kind){
     p[kind]++;p.ev.push([Date.now(),kind==='ok'?'o':'k']);if(p.ev.length>3000)p.ev.splice(0,p.ev.length-3000);
     if(p.since)cycle[p.id]=Date.now();save();tick()}
@@ -218,8 +218,8 @@ author_profile: false
     else{delete cycle[id];projects=projects.filter(function(x){return x.id!==id})}
     save();render()});
 
-  // Keyboard: Enter pause/resume, ↑ success, ↓ failure.
-  // In the project-name box they work while it is empty; in the seconds box only Enter (arrows change the number).
+  /* Keyboard: Enter pause/resume, up = success, down = failure.
+     In the project-name box they work while it is empty; in the seconds box only Enter (arrows change the number). */
   document.addEventListener('keydown',function(e){
     if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     var t=e.target,tag=t&&t.tagName,type=t&&t.type;
