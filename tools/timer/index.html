@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project timer · Alessio Gallucci</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fff;--soft:#f6f7f9;--ink:#1f2328;--mute:#5f6670;--line:#d8dce1;--accent:#1a73e8;--on:#fff;--run:#e6f4ea}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--soft:#1d2125;--ink:#e8eaed;--mute:#9aa0a6;--line:#2f3439;--accent:#6aa9ff;--on:#0b1220;--run:#17301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+a.back{color:var(--mute);text-decoration:none;font-size:14px}a.back:hover{color:var(--accent)}
+h1{margin:10px 0 4px;font-size:30px;letter-spacing:-.5px}
+p.lead{margin:0 0 24px;color:var(--mute)}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#name{flex:1 1 200px}#secs{width:84px}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button.chip{padding:5px 11px;min-height:0;font-weight:500;border-radius:999px}
+button.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.mute{color:var(--mute);font-size:14px}
+.total{margin:18px 2px 10px;color:var(--mute)}.total b{color:var(--ink);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+li.p.run{background:var(--run);border-color:var(--accent)}
+.n{font-weight:650;overflow-wrap:anywhere}
+.t{font:600 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.acts{grid-column:1/-1;display:flex;gap:8px}
+.empty{color:var(--mute);padding:18px 2px}
+</style></head><body><main>
+<a class="back" href="/tools/">← Tools</a>
+<h1>Project timer</h1>
+<p class="lead">One stopwatch per project. Only one runs at a time. Saved in this browser only.</p>
+
+<form class="panel row" id="add" autocomplete="off">
+  <input type="text" id="name" maxlength="60" placeholder="New project, e.g. Write chess post" aria-label="Project name" required>
+  <button class="pri" type="submit">Add</button>
+</form>
+
+<div class="panel">
+  <div class="row">
+    <label class="row" style="gap:8px"><input type="checkbox" id="beepOn"> <b>Sound every</b></label>
+    <input type="number" id="secs" min="1" max="3600" step="1" value="60" inputmode="numeric" aria-label="Seconds between sounds">
+    <span class="mute">seconds while a timer runs</span>
+    <button type="button" id="test">Test sound</button>
+  </div>
+  <div class="row" style="margin-top:10px" id="presets" role="group" aria-label="Quick intervals">
+    <button class="chip" data-s="10">10 s</button><button class="chip" data-s="30">30 s</button>
+    <button class="chip" data-s="60">1 min</button><button class="chip" data-s="300">5 min</button>
+    <button class="chip" data-s="900">15 min</button>
+  </div>
+</div>
+
+<p class="total">Total tracked: <b id="total">0:00:00</b></p>
+<ul id="list" aria-live="polite"></ul>
+<p class="empty" id="empty">No projects yet — add one above, then press Start.</p>
+<noscript><p class="empty">This tool needs JavaScript.</p></noscript>
+
+<script>
+(function(){
+  var KEY='ac.timer.v1', BK='ac.timer.beep.v1';
+  var $=function(i){return document.getElementById(i)};
+  var list=$('list'),empty=$('empty'),totalEl=$('total'),beepOn=$('beepOn'),secs=$('secs');
+  var projects=[],audio=null,last={};
+  try{projects=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  try{var b=JSON.parse(localStorage.getItem(BK));if(b){beepOn.checked=!!b.on;secs.value=b.secs||60}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){}}
+  function saveBeep(){try{localStorage.setItem(BK,JSON.stringify({on:beepOn.checked,secs:parseInt(secs.value,10)||60}))}catch(e){}}
+  function el(p){return p.ms+(p.since?Date.now()-p.since:0)}
+  function fmt(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h+':'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+  function pause(p){if(p.since){p.ms+=Date.now()-p.since;p.since=null}}
+  function every(){var n=parseInt(secs.value,10);return(n>0?n:60)*1000}
+  function beep(){
+    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      audio=audio||new AC();if(audio.state==='suspended')audio.resume();
+      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+      o.frequency.value=880;g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+      o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.45)}catch(e){}
+  }
+  function mark(){[].forEach.call($('presets').children,function(c){c.setAttribute('aria-pressed',String(c.dataset.s===String(parseInt(secs.value,10))))})}
+  function render(){
+    list.textContent='';
+    projects.forEach(function(p){
+      var li=document.createElement('li');li.className='p'+(p.since?' run':'');li.dataset.id=p.id;
+      var n=document.createElement('span');n.className='n';n.textContent=p.name;
+      var t=document.createElement('span');t.className='t';t.textContent=fmt(el(p));
+      var a=document.createElement('div');a.className='acts';
+      [[p.since?'Pause':'Start','toggle','pri'],['Reset','reset',''],['Delete','delete','']].forEach(function(x){
+        var bt=document.createElement('button');bt.type='button';bt.className=x[2];bt.dataset.act=x[1];
+        bt.textContent=x[0];bt.setAttribute('aria-label',x[0]+' '+p.name);a.appendChild(bt)});
+      li.append(n,t,a);list.appendChild(li)});
+    empty.hidden=projects.length>0;tick();
+  }
+  function tick(){
+    var total=0;
+    projects.forEach(function(p){
+      var ms=el(p);total+=ms;var bucket=Math.floor(ms/every());
+      if(!p.since)delete last[p.id];
+      else if(!(p.id in last))last[p.id]=bucket;
+      else if(bucket>last[p.id]){last[p.id]=bucket;if(beepOn.checked)beep()}
+      var t=list.querySelector('[data-id="'+p.id+'"] .t');if(t)t.textContent=fmt(ms)});
+    totalEl.textContent=fmt(total);
+  }
+  $('add').addEventListener('submit',function(e){
+    e.preventDefault();var v=$('name').value.trim();if(!v)return;
+    projects.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:v,ms:0,since:null});
+    $('name').value='';save();render()});
+  list.addEventListener('click',function(e){
+    var bt=e.target.closest('button[data-act]');if(!bt)return;
+    var id=bt.closest('li').dataset.id,p=projects.filter(function(x){return x.id===id})[0];if(!p)return;
+    var a=bt.dataset.act;
+    if(a==='toggle'){if(p.since)pause(p);else{projects.forEach(pause);p.since=Date.now()}}
+    else if(a==='reset'){p.ms=0;if(p.since)p.since=Date.now();delete last[p.id]}
+    else projects=projects.filter(function(x){return x.id!==id});
+    save();render()});
+  beepOn.addEventListener('change',function(){saveBeep();if(beepOn.checked)beep()});
+  secs.addEventListener('input',function(){last={};mark();saveBeep()});
+  $('presets').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(!s)return;secs.value=s;last={};mark();saveBeep()});
+  $('test').addEventListener('click',beep);
+  mark();render();setInterval(tick,500);
+})();
+</script>
+</main></body></html>

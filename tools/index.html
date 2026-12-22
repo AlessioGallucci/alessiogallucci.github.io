@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools · Alessio Gallucci</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fff;--soft:#f6f7f9;--ink:#1f2328;--mute:#5f6670;--line:#d8dce1;--accent:#1a73e8}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--soft:#1d2125;--ink:#e8eaed;--mute:#9aa0a6;--line:#2f3439;--accent:#6aa9ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+a.back{color:var(--mute);text-decoration:none;font-size:14px}a.back:hover{color:var(--accent)}
+h1{margin:10px 0 4px;font-size:30px;letter-spacing:-.5px}
+p.lead{margin:0 0 28px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .i{font-size:28px}.card b{font-size:17px}.card span{color:var(--mute);font-size:14px}
+</style></head><body><main>
+<a class="back" href="/projects/">← Projects</a>
+<h1>Tools</h1>
+<p class="lead">Small static tools. No accounts, no tracking — everything runs in your browser.</p>
+<div class="grid">
+  <a class="card" href="/tools/timer/"><span class="i">⏱️</span><b>Project timer</b><span>A stopwatch per project, with a repeating sound every N seconds.</span></a>
+</div>
+</main></body></html>
