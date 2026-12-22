@@ -79,7 +79,7 @@ async function fresh(opts = {}) {
   await page.addInitScript(FAKE_AUDIO);
   await page.clock.install({ time: 0 });
   await page.goto(base + '/tools/timer/');
-  await page.clock.pauseAt(1000); /* from here time moves ONLY via runFor(): no wall-clock flakiness */
+  await page.clock.pauseAt(600000); /* from here time moves ONLY via runFor(): no wall-clock flakiness */
   page.ctx = ctx;
   return page;
 }
