@@ -62,7 +62,7 @@
         var bt=document.createElement('button');bt.type='button';bt.className=x[2];bt.dataset.act=x[1];
         bt.textContent=x[0];bt.setAttribute('aria-label',x[0].replace(/[▲▼] /,'')+' '+p.name);a.appendChild(bt)});
       li.append(n,t,sc,nx,a);list.appendChild(li)});
-    empty.hidden=projects.length>0;tick()}
+    empty.hidden=projects.length>0;tick(true)}
 
   /* Live rates */
   var W=600,H=190,L=34,R=8,T=8,B=20,SPAN=300000,WIN=60000,STEP=2000;
@@ -88,7 +88,8 @@
     $('sAvg').textContent=n?f1(el(p)/1000/n)+' s':'–';
     chart(p)}
 
-  function tick(){
+  var lastStats=0;
+  function tick(force){
     var total=0,iv=every();
     projects.forEach(function(p){
       var ms=el(p);total+=ms;var li=list.querySelector('[data-id="'+p.id+'"]');
@@ -99,12 +100,13 @@
       else if(li)li.querySelector('.next').textContent='';
       if(li){li.querySelector('.t').textContent=fmt(ms);
         li.querySelector('[data-ok]').textContent=p.ok;li.querySelector('[data-ko]').textContent=p.ko}});
-    totalEl.textContent=fmt(total);stats()}
+    totalEl.textContent=fmt(total);
+    var now=Date.now();if(force||now-lastStats>=500){lastStats=now;stats()}}
 
   /* Actions */
   function score(p,kind){
     p[kind]++;p.ev.push([Date.now(),kind==='ok'?'o':'k']);if(p.ev.length>3000)p.ev.splice(0,p.ev.length-3000);
-    if(p.since)cycle[p.id]=Date.now();save();tick()}
+    if(p.since)cycle[p.id]=Date.now();save();tick(true)}
   function toggleByKey(){
     var run=running();
     if(run){pause(run);setLast(run.id)}
@@ -143,5 +145,5 @@
   soundsEl.addEventListener('click',function(e){var bt=e.target.closest('button[data-k]');if(!bt)return;sound=bt.dataset.k;markSounds();saveBeep();play()});
 
   var r=running();if(r)cycle[r.id]=Date.now();audioStatus();
-  markSounds();markPresets();render();setInterval(tick,250);
+  markSounds();markPresets();render();setInterval(tick,100);
 })();
